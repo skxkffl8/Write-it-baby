@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>Papel y tinta</title>
-<meta name="claude:search" content="Espacio personal en español para escribir novelas, relatos y poemas: editor limpio, capítulos, fichas de personajes, contador de sílabas, meta de palabras al día, ideas y disparadores contra la página en blanco, y descarga en Word y PDF. Un tintero se llena con lo escrito hoy y cada día deja una mancha sobre papel secante rosa. Writing app, novel planner, writing tracker, cuaderno de escritor.">
+<meta name="claude:search" content="Espacio personal en español para escribir novelas, relatos y poemas: editor limpio, capítulos, proyectos con sinopsis, personajes, lugares y trama, contador de sílabas, meta de palabras al día, ideas y disparadores contra la página en blanco, y descarga en Word y PDF. Un tintero se llena con lo escrito hoy y cada día deja una mancha sobre papel secante rosa. Writing app, novel planner, writing tracker, cuaderno de escritor.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -61,6 +61,18 @@ nav a[aria-current]{color:#fff;border-color:#fbc9c6}
 .mv button{width:44px;padding:0}.wt{white-space:pre-wrap;overflow-wrap:anywhere}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:0 30px;margin-top:16px}.cards>div{border-top:1px solid var(--line);padding:12px 0 18px}
 .empty{padding:18px 0;max-width:52ch;color:var(--soft)}
+/* Proyecto y fichas */
+.tabs{background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}.tabs .in{display:flex;gap:clamp(13px,3vw,32px);overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;color:var(--soft);text-decoration:none;font-weight:700;padding:14px 0 11px;min-height:48px;border-bottom:3px solid transparent}.tabs a[aria-current]{color:var(--ink);border-color:var(--red)}
+.fl{display:grid;gap:4px;font-weight:700;align-content:start}.fl input,.fl textarea{font-weight:400}.fl textarea{min-height:78px;resize:none;overflow:hidden;font:400 19px/1.45 var(--serif)}.fl.big textarea{min-height:220px;font-size:21px}
+.fs{display:grid;gap:20px;align-content:start}.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px clamp(20px,4vw,48px)}
+.sum{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(28px,5vw,64px)}
+.who{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:28px 32px;margin-top:24px}
+.who a{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;color:inherit;text-decoration:none}.who a:hover strong{text-decoration:underline}.who strong{font:700 22px/1.15 var(--serif);display:block}
+.face{flex:none;width:72px;height:72px;display:grid;place-items:center;font:800 32px/1 var(--serif);background:#1f32a8;color:#fff;border-radius:47% 58% 42% 55%/55% 43% 60% 45%}.face.c1{background:#c81e2b}.face.c2{background:#fbc9c6;color:#12163c}.face.c3{background:#0b1250}.pink .face.c2{background:#fff}
+.done{text-decoration:line-through;opacity:.65}
+.name{border:0;background:none;padding:0;font:800 clamp(34px,5vw,48px)/1.1 var(--serif);border-bottom:2px solid transparent;border-radius:0}.name:hover,.name:focus{border-color:currentColor;outline:0}
+@media(max-width:640px){.sum,.fg{grid-template-columns:minmax(0,1fr)}}
 /* Editor */
 .bartop,.barbot{position:sticky;z-index:3;background:var(--bg);display:flex;gap:6px;align-items:center;padding:6px max(2vw,10px)}
 .bartop{top:0;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}.bartop button{flex:none;border-color:transparent;padding:6px 11px}.bartop button:hover{border-color:var(--line)}.bartop button[aria-pressed=true]{background:var(--pink);color:var(--onpink)}
@@ -84,10 +96,10 @@ dialog form{display:grid;gap:14px;margin-top:16px}dialog label{display:grid;gap:
 @media(max-width:640px){.hero,.month,.two{grid-template-columns:minmax(0,1fr)}.sheet{min-height:330px;box-shadow:6px 6px 0 #0b1250}.pot{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:center;text-align:left}.books{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}.cover{padding:12px 10px 10px 18px}.cover strong{font-size:20px}.figs{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.figs strong{font-size:32px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body>
-<nav id="nav" aria-label="Secciones"><div class="in"><a href="#escritorio">Escritorio</a><a href="#obras">Obras</a><a href="#ideas">Ideas</a><a href="#biblioteca">Biblioteca</a><a href="#ajustes">Ajustes</a></div></nav>
+<nav id="nav" aria-label="Secciones"><div class="in"><a href="#escritorio">Escritorio</a><a href="#obras">Proyectos</a><a href="#ideas">Ideas</a><a href="#biblioteca">Biblioteca</a><a href="#ajustes">Ajustes</a></div></nav>
 <div id="acct" hidden><span id="acctxt"></span><button id="login" hidden>Entrar con Google</button><button id="move" hidden>Pasarlo a mi cuenta</button></div>
 <main id="view"><div class="blue band" style="min-height:60vh"><div class="in"><h1>Papel y tinta</h1><p id="boot" style="margin-top:12px;font-size:20px">Abriendo tu escritorio…</p></div></div></main>
-<aside id="side" aria-label="Fichas de la obra" hidden></aside><button id="out" hidden>Salir</button>
+<aside id="side" aria-label="Fichas del proyecto" hidden></aside><button id="out" hidden>Salir</button>
 <dialog id="dlg" aria-labelledby="dh"><h2 id="dh"></h2><div id="db"></div></dialog>
 <div id="toast" role="status" hidden></div>
 <script>
@@ -133,6 +145,11 @@ function syll(v){
 // ───── Estado y guardado ─────
 const KIND={novela:'Novela',relato:'Relato',poesia:'Poemario',cuaderno:'Cuaderno'},UNIT={novela:['capítulo','capítulos'],relato:['parte','partes'],poesia:['poema','poemas'],cuaderno:['texto','textos']};
 const STAT={idea:'Idea',borrador:'Borrador',revision:'En revisión',terminado:'Terminado'},CARD={personaje:'Personajes',lugar:'Lugares',trama:'Trama',nota:'Notas'};
+// Campos de cada ficha: [clave, etiqueta, ejemplo, corto]
+const FLD={personaje:[['role','Papel en la historia','Protagonista, antagonista, aliada…',1],['age','Edad','',1],['job','A qué se dedica','',1],['look','Aspecto','Un par de rasgos que se recuerden'],['want','Qué quiere','Lo que persigue a la vista de todos'],['need','Qué necesita de verdad','Lo que aún no sabe que le falta'],['fear','Qué teme',''],['secret','Qué esconde',''],['past','De dónde viene','Lo que le pasó antes de la primera página'],['voice','Cómo habla','Muletillas, ritmo, lo que nunca diría'],['rel','Relaciones','Con quién, y qué hay entre ellos'],['arc','Cómo cambia','Quién es al principio y quién al final'],['text','Notas','']],
+ lugar:[['look','Cómo es','Luz, olores, sonidos'],['mood','Qué se siente allí',''],['who','Quién lo frecuenta',''],['why','Por qué importa en la historia',''],['text','Notas','']],
+ trama:[['text','Qué pasa',''],['why','Qué lo provoca',''],['arc','Qué cambia después','']],nota:[['text','Nota','']]},ONE={personaje:'personaje',lugar:'lugar',trama:'punto de la trama',nota:'nota'},NEW={personaje:'Nuevo personaje',lugar:'Nuevo lugar',trama:'Nuevo punto de la trama',nota:'Nueva nota'},
+ WF=[['logline','En una frase','Alguien quiere algo, pero…'],['syn','Sinopsis','Qué pasa, a quién y por qué importa. Puedes contar el final: esto es para ti.']],WG=[['genre','Género','Misterio, romance, fantasía…',1],['place','Dónde y cuándo ocurre','',1],['narr','Quién lo cuenta','Primera persona, narrador omnisciente…',1],['theme','De qué habla en el fondo',''],['end','Cómo termina','']],CK=[...new Set(Object.values(FLD).flat().map(f=>f[0]))],WK=[...WF,...WG].map(f=>f[0]);
 const COLS=['works','texts','cards','ideas','days'],S={settings:{},works:[],texts:[],cards:[],ideas:[],days:[],versions:[]},DEF={goal:300,fs:21,author:'',cue:'',place:'',syl:false};
 let mode='',store=null,E=null,got={},slow,timer=null;
 const cfg=()=>({...DEF,...S.settings}),work=id=>S.works.find(w=>w.id===id)||(id==='cuaderno'?{id,title:'Cuaderno',kind:'cuaderno',status:'borrador',at:0}:null),text=id=>S.texts.find(t=>t.id===id);
@@ -144,18 +161,21 @@ const status=m=>{const s=$('st');if(s)s.textContent=m};
 
 // Cola: una sola escritura a la vez por documento; lo pendiente manda sobre lo que llega
 const pend=new Map(),busy=new Set(),hid=new Map();
-const apply=(k,id,d)=>{if(k==='settings'){S.settings=d;return}const a=S[k],i=a.findIndex(x=>x.id===id);if(d===null){if(i>=0)a.splice(i,1)}else i<0?a.push({...d,id}):a[i]={...d,id}};
+const apply=(k,id,d)=>{if(k==='settings'){S.settings=d;return}const a=S[k],i=a.findIndex(x=>x.id===id);if(d===null){if(i>=0)a.splice(i,1)}else if(d.$){if(i>=0)a[i]={...a[i],...d.$}}else i<0?a.push({...d,id}):a[i]={...d,id}};
 function put(k,id,data){
  if(!mode){toast(ERR({code:'loading'}));return Promise.reject({code:'loading'})}
  let d=null;if(data){d=clone(data);delete d.id}if(k!=='versions'||mode==='local')apply(k,id,d);
  if(mode==='local'){try{LS.set('tinta.data',S);if(k==='texts')undraft(id,d);status('Guardado');return Promise.resolve()}catch(e){status('Sin guardar');toast(ERR(e));return Promise.reject(e)}}
  pend.set(k+'/'+id,d);return flush(k,id)}
 const del=(k,id)=>put(k,id,null);
+// Guarda solo los campos cambiados, para no pisar otros editados a la vez en otro dispositivo
+function patch(k,id,ch){if(mode!=='db'){const o=S[k].find(x=>x.id===id);return put(k,id,{...o,...ch})}
+ const p=k+'/'+id,old=pend.get(p);apply(k,id,{$:ch});if(old===null)return Promise.resolve();pend.set(p,old&&!old.$?{...old,...ch}:{$:{...old?.$,...ch}});return flush(k,id)}
 async function flush(k,id){
  const p=k+'/'+id;if(busy.has(p))return;busy.add(p);
- try{while(pend.has(p)){const d=pend.get(p);status('Guardando…');await(d===null?store.del(k,id):store.set(k,id,d));if(pend.get(p)===d)pend.delete(p);if(k==='texts'){undraft(id,d);await clash(id,d)}}
+ try{while(pend.has(p)){const d=pend.get(p);status('Guardando…');await(d===null?store.del(k,id):d.$?store.patch(k,id,d.$):store.set(k,id,d));if(pend.get(p)===d)pend.delete(p);if(k==='texts'){undraft(id,d);await clash(id,d)}}
   if(![...pend.keys()].some(x=>x.startsWith('texts/')))status('Guardado')}
- catch(e){status('Sin guardar en tu cuenta');toast(ERR(e));if(!/invalid|quota/.test(e?.code))setTimeout(()=>flush(k,id),15000);else if(k!=='texts')pend.delete(p)}
+ catch(e){status('Sin guardar en tu cuenta');toast(ERR(e));if(!/invalid|quota|not-found/.test(e?.code))setTimeout(()=>flush(k,id),15000);else if(k!=='texts')pend.delete(p)}
  finally{busy.delete(p)}}
 // Otro dispositivo escribió mientras guardábamos: se mira qué quedó en el servidor y la otra versión se conserva
 async function clash(id,d){const x=hid.get(id);hid.delete(id);if(!x||!d||E?.id===id&&E.mine.has(x.rev))return;
@@ -184,7 +204,7 @@ async function connect(){
  wait();let db,id;try{[db,id]=await Promise.all([claude.use('db'),claude.use('user').then(u=>u?.id())])}catch{}
  if(!db||!id)return local('No hay acceso a tu cuenta: tus textos se guardan solo en este navegador.');
  const b='data/users/'+id,ref=(k,i)=>k==='settings'?db.doc(b+'/settings'):db.collection(b+'/lists/'+k).doc(i),col=k=>k==='settings'?ref(k):db.collection(b+'/lists/'+k);
- store={get:async(k,i)=>{const x=await ref(k,i).get();return x.exists?{...x.data(),id:i}:null},set:(k,i,d)=>ref(k,i).set(d),del:(k,i)=>ref(k,i).delete(),listen:(k,n,e)=>col(k).onSnapshot(n,e),find:async(k,f,v)=>(await col(k).where(f,'==',v).get()).docs.map(d=>({...d.data(),id:d.id}))};
+ store={get:async(k,i)=>{const x=await ref(k,i).get();return x.exists?{...x.data(),id:i}:null},set:(k,i,d)=>ref(k,i).set(d),patch:(k,i,d)=>ref(k,i).update(d),del:(k,i)=>ref(k,i).delete(),listen:(k,n,e)=>col(k).onSnapshot(n,e),find:async(k,f,v)=>(await col(k).where(f,'==',v).get()).docs.map(d=>({...d.data(),id:d.id}))};
  who='Tus textos se guardan en tu cuenta de Claude, en privado, y aparecen en todos los dispositivos donde abras esta página con ella.';attach()}
 async function firebase(){
  let A,U,D,auth,db;wait();
@@ -198,7 +218,7 @@ async function firebase(){
   if(!u){$('acct').hidden=$('login').hidden=false;$('acctxt').textContent='Entra para tener tus textos en todos tus dispositivos.';return local()}
   if(E)close();mode='';for(const k in S)S[k]=k==='settings'?{}:[];$('acct').hidden=$('login').hidden=true;
   const ref=(k,i)=>k==='settings'?D.doc(db,'users',u.uid,'escritura_ajustes','settings'):D.doc(db,'users',u.uid,'escritura_'+k,i),col=k=>k==='settings'?ref(k):D.collection(db,'users',u.uid,'escritura_'+k);
-  store={get:async(k,i)=>{const x=await D.getDoc(ref(k,i));return x.exists()?{...x.data(),id:i}:null},set:(k,i,d)=>soon(D.setDoc(ref(k,i),d)),del:(k,i)=>soon(D.deleteDoc(ref(k,i))),listen:(k,n,e)=>D.onSnapshot(col(k),{includeMetadataChanges:true},n,e),find:async(k,f,v)=>(await D.getDocs(D.query(col(k),D.where(f,'==',v)))).docs.map(d=>({...d.data(),id:d.id}))};
+  store={get:async(k,i)=>{const x=await D.getDoc(ref(k,i));return x.exists()?{...x.data(),id:i}:null},set:(k,i,d)=>soon(D.setDoc(ref(k,i),d)),patch:(k,i,d)=>soon(D.updateDoc(ref(k,i),d)),del:(k,i)=>soon(D.deleteDoc(ref(k,i))),listen:(k,n,e)=>D.onSnapshot(col(k),{includeMetadataChanges:true},n,e),find:async(k,f,v)=>(await D.getDocs(D.query(col(k),D.where(f,'==',v)))).docs.map(d=>({...d.data(),id:d.id}))};
   who=`Tus textos se guardan en la cuenta ${u.email||'de Google'} y se sincronizan entre tus dispositivos.`;attach()});
  $('login').onclick=async()=>{try{const g=new U.GoogleAuthProvider();g.setCustomParameters({prompt:'select_account'});if(E)save();await U.signInWithPopup(auth,g)}catch(e){
   const m={'auth/popup-blocked':'El navegador ha bloqueado la ventana de Google. Permítela y vuelve a probar.','auth/unauthorized-domain':'Falta autorizar esta dirección en Firebase: Authentication, Configuración, Dominios autorizados.'}[e?.code];if(!/popup-closed|cancelled-popup/.test(e?.code))toast(m||'No se pudo entrar. Vuelve a intentarlo.')}}}
@@ -207,9 +227,9 @@ $('move').onclick=async()=>{const n=await merge(LS.get('tinta.data')||{});if([..
 
 // Copia de seguridad: solo se aceptan campos conocidos
 const s$=v=>String(v??''),ID=/^[\w-]{1,80}$/,PICK={
- works:r=>r.title&&KIND[r.kind]&&{title:s$(r.title),kind:r.kind,status:STAT[r.status]?r.status:'borrador',goal:num(r.goal),syn:s$(r.syn),at:num(r.at)},
+ works:r=>r.title&&KIND[r.kind]&&{title:s$(r.title),kind:r.kind,status:STAT[r.status]?r.status:'borrador',goal:num(r.goal),...Object.fromEntries(WK.filter(k=>r[k]).map(k=>[k,s$(r[k])])),at:num(r.at)},
  texts:r=>r.work&&{work:s$(r.work),title:s$(r.title),n:num(r.n),note:s$(r.note),status:STAT[r.status]?r.status:'borrador',body:html(lines(s$(r.body))),words:count(flat(lines(s$(r.body)))),upd:num(r.upd),at:num(r.at),rev:uid()},
- cards:r=>r.work&&CARD[r.type]&&{work:s$(r.work),type:r.type,name:s$(r.name),text:s$(r.text),at:num(r.at)},
+ cards:r=>r.work&&CARD[r.type]&&{work:s$(r.work),type:r.type,name:s$(r.name),...Object.fromEntries(CK.filter(k=>r[k]).map(k=>[k,s$(r[k])])),n:num(r.n),done:!!r.done,at:num(r.at)},
  ideas:r=>r.text&&{text:s$(r.text),at:num(r.at)},
  days:r=>r.texts&&typeof r.texts==='object'&&{texts:Object.fromEntries(Object.entries(r.texts).filter(x=>ID.test(x[0])).map(([k,x])=>[k,{b:num(x?.b),n:num(x?.n)}]))}};
 async function merge(d){
@@ -240,7 +260,7 @@ let sk='mezcla',spark='';const newSpark=()=>{const o=spark;for(let i=0;i<6&&(spa
 
 // ───── Vistas ─────
 let month=new Date();month=new Date(month.getFullYear(),month.getMonth(),1);let q='';
-const route=()=>{const m=/^#(obra|texto|leer)-([\w-]+)$/.exec(location.hash);return m?[m[1],m[2]]:[/^#(obras|ideas|biblioteca|ajustes)$/.test(location.hash)?location.hash.slice(1):'escritorio','']};
+const route=()=>{const m=/^#(obra|texto|leer|ficha)-([\w-]+?)(?:--([a-z]+))?$/.exec(location.hash);return m?[m[1],m[2],m[3]||'']:[/^#(obras|ideas|biblioteca|ajustes)$/.test(location.hash)?location.hash.slice(1):'escritorio','']};
 const go=h=>{if(location.hash==='#'+h)render();else location.hash=h};
 function streak(){let d=new Date(),n=0,miss=0;if(!dayW(key(d)))d=add(d,-1);while(miss<2){if(dayW(key(d))){n++;miss=0}else miss++;d=add(d,-1)}return n}
 function pot(w,g){const p=Math.min(1,w/g),y=282-p*172;return `<svg viewBox="0 0 300 310" role="img" aria-label="Tintero: ${n$(w)} de ${n$(g)} palabras hoy"><defs><clipPath id="cp"><path d="M112 76v22c0 12-70 14-78 50v116c0 14 8 22 22 22h188c14 0 22-8 22-22V148c-8-36-78-38-78-50V76z"/></clipPath></defs>
@@ -254,48 +274,76 @@ function desk(){
  for(let i=1;i<=n;i++){const k=key(new Date(month.getFullYear(),month.getMonth(),i)),x=dayW(k);mw+=x;if(x)md++;const z=36+Math.min(1,x/(g*1.6))*62,a=[47,61,38,55,43,66];
   cal+=`<div class="${x?'w ':''}${k===tk?'t':''}" title="${x?pl(x,'palabra','palabras'):'Sin escribir'}">${x?`<i style="height:${z}%;aspect-ratio:1;border-radius:${[0,1,2,3].map(j=>a[(i+j)%6]+'%').join(' ')}/${[2,4,1,3].map(j=>a[(i+j)%6]+'%').join(' ')};transform:rotate(${i*47}deg)"></i>`:''}<span>${i}</span></div>`}
  return `<section class="blue band"><div class="in hero"><div class="sheet">${l?`<h1>${esc(l.title||'Sin título')}</h1><p class="soft">${esc(lw?.title||'')}</p><p class="last wt">${cut?esc(cut):'<span class="soft">Esta página aún está en blanco.</span>'}<span class="caret"></span></p><div class="row"><button class="main" data-a="edit" data-id="${l.id}">Seguir escribiendo</button><button data-a="free">Escribir otra cosa</button></div>`
- :`<h1>Tu primera página</h1><p class="soft">Empieza con esto, o con lo que quieras</p><p class="last">${esc(spark)}<span class="caret"></span></p><div class="row"><button class="main" data-a="usespark">Escribir sobre esto</button><button data-a="spark">Otra propuesta</button><button data-a="newwork">Crear una obra</button></div>`}</div>
+ :`<h1>Tu primera página</h1><p class="soft">Empieza con esto, o con lo que quieras</p><p class="last">${esc(spark)}<span class="caret"></span></p><div class="row"><button class="main" data-a="usespark">Escribir sobre esto</button><button data-a="spark">Otra propuesta</button><button data-a="newwork">Crear un proyecto</button></div>`}</div>
  <div class="pot">${pot(w,g)}<div><p>${w>=g?'Meta de hoy cumplida':`Te faltan ${pl(g-w,'palabra','palabras')} para tu meta de hoy`}</p><button data-a="goal" style="margin-top:10px">Cambiar meta</button></div></div></div></section>
- <section class="pink band"><div class="in month"><div><div class="row sp"><h2>${esc(month.toLocaleDateString('es',{month:'long',year:'numeric'}).replace(/^./,x=>x.toUpperCase()))}</h2><div class="row"><button data-a="mon" data-d="-1" aria-label="Mes anterior">←</button><button data-a="mon" data-d="1" aria-label="Mes siguiente"${key(month).slice(0,7)>=tk.slice(0,7)?' disabled':''}>→</button></div></div><div class="cal">${cal}</div></div>
+ ${deskP()}<section class="pink band"><div class="in month"><div><div class="row sp"><h2>${esc(month.toLocaleDateString('es',{month:'long',year:'numeric'}).replace(/^./,x=>x.toUpperCase()))}</h2><div class="row"><button data-a="mon" data-d="-1" aria-label="Mes anterior">←</button><button data-a="mon" data-d="1" aria-label="Mes siguiente"${key(month).slice(0,7)>=tk.slice(0,7)?' disabled':''}>→</button></div></div><div class="cal">${cal}</div></div>
  <div class="figs"><p><strong>${n$(streak())}</strong> ${streak()===1?'día':'días'} de racha. Un día suelto sin escribir no la rompe</p><p><strong>${n$(mw)}</strong> palabras este mes</p><p><strong>${n$(md)}</strong> ${md===1?'día escrito':'días escritos'}</p></div></div></section>
  <section class="band"><div class="in two"><div>${l?`<h2>Para arrancar</h2>${sparkBox()}`:`<h2>Tu plan</h2>${plan(c)}`}</div><div><h2>Apunta una idea</h2><p class="soft" style="margin:8px 0 12px">Una frase, un nombre, algo que has oído. La encontrarás en Ideas.</p>${ideaBox()}${l?`<div style="margin-top:34px"><h3>Tu plan</h3>${plan(c)}</div>`:''}</div></div></section>`}
+const deskP=()=>{const l=S.works.filter(w=>w.status!=='terminado').sort((a,b)=>Math.max(num(b.at),...parts(b.id).map(t=>num(t.upd)))-Math.max(num(a.at),...parts(a.id).map(t=>num(t.upd)))).slice(0,5);return `<section class="band"><div class="in"><div class="row sp"><h2>Tus proyectos</h2><button class="main" data-a="newwork">Nuevo proyecto</button></div>${l.length?`<div class="books">${l.map(w=>cover(w,'obra')).join('')}</div>`:'<p class="empty">Una novela, un relato o un poemario. Cada proyecto guarda su sinopsis, sus personajes, sus lugares, su trama y sus capítulos.</p>'}</div></section>`};
 const plan=c=>`<p class="spark" style="font-size:22px">${c.cue||c.place?`Escribo ${esc(c.cue?'después de '+c.cue:'')}${c.place?` en ${esc(c.place)}`:''}.`:'Decide cuándo y dónde vas a escribir. Unirlo a algo que ya haces cada día ayuda a mantenerlo.'}</p><button data-a="plan">${c.cue||c.place?'Cambiar plan':'Hacer mi plan'}</button>`;
 const sparkBox=()=>`<div class="chips">${Object.entries({mezcla:'Mezcla al azar',relato:'Relato',novela:'Novela',poesia:'Poesía'}).map(([k,v])=>`<button data-a="sk" data-k="${k}" aria-pressed="${sk===k}">${v}</button>`).join('')}</div><p class="spark">${esc(spark)}</p><div class="row"><button class="main" data-a="usespark">Escribir sobre esto</button><button data-a="spark">Otra propuesta</button></div>`;
 const ideaBox=()=>`<textarea id="idea" aria-label="Nueva idea" placeholder="Una mujer que solo dice la verdad por escrito…"></textarea><button class="main" data-a="addidea" style="margin-top:10px">Guardar idea</button>`;
 const cover=(w,h)=>`<a class="book" href="#${h}-${w.id}"><div class="cover ${w.kind}"><strong>${esc(w.title)}</strong><small>${KIND[w.kind]}</small></div><p>${pl(total(w.id),'palabra','palabras')} · ${STAT[w.status]}</p>${w.goal?`<div class="bar" style="margin-top:6px"><i style="width:${Math.min(100,total(w.id)/w.goal*100)}%"></i></div>`:''}</a>`;
 function worksV(){
  const l=S.works.filter(w=>w.kind!=='cuaderno').sort((a,b)=>num(b.at)-num(a.at)),cu=S.texts.some(t=>t.work==='cuaderno')?[work('cuaderno')]:[];
- return `<section class="band"><div class="in"><div class="row sp"><h1>Tus obras</h1><button class="main" data-a="newwork">Nueva obra</button></div>
+ return `<section class="band"><div class="in"><div class="row sp"><h1>Tus proyectos</h1><button class="main" data-a="newwork">Nuevo proyecto</button></div>
  ${S.texts.length?`<input id="q" type="search" placeholder="Buscar en todos tus textos" aria-label="Buscar en todos tus textos" value="${esc(q)}" style="margin-top:20px;max-width:460px"><div id="qr" class="list">${results()}</div>`:''}
- ${l.length||cu.length?`<div class="books">${[...l,...cu].map(w=>cover(w,'obra')).join('')}</div>`:`<div class="empty"><p style="margin-bottom:16px">Aquí verás tus novelas, relatos y poemarios. Crea la primera obra, aunque solo tengas el título.</p></div>`}</div></section>`}
+ ${l.length||cu.length?`<div class="books">${[...l,...cu].map(w=>cover(w,'obra')).join('')}</div>`:`<div class="empty"><p style="margin-bottom:16px">Aquí verás tus novelas, relatos y poemarios. Crea el primer proyecto, aunque solo tengas el título.</p></div>`}</div></section>`}
 function results(){if(q.trim().length<2)return'';const x=q.trim().toLowerCase(),r=S.texts.map(t=>{const f=(t.title||'')+'\n'+flat(lines(t.body)),i=f.toLowerCase().indexOf(x);return i<0?null:{t,s:f.slice(Math.max(0,i-60),i+x.length+80).replace(/\n/g,' ')}}).filter(Boolean).slice(0,20);
  return r.map(({t,s})=>`<div class="item"><div><a href="#texto-${t.id}">${esc(t.title||'Sin título')}</a><p class="soft">${esc(work(t.work)?.title)} · …${esc(s)}…</p></div></div>`).join('')||'<p class="soft">No hay ningún texto con esas palabras.</p>'}
-function workV(id){
- const w=work(id);if(!w)return missing();const u=UNIT[w.kind],p=parts(id),t=total(id);
- return `<section class="band ${w.kind==='poesia'?'pink':'blue'}"><div class="in"><a href="#obras" style="color:inherit">Obras</a><h1 style="margin:14px 0 8px">${esc(w.title)}</h1>${w.syn?`<p class="wt" style="max-width:64ch;font:400 20px/1.45 var(--serif)">${esc(w.syn)}</p>`:''}
- <p style="margin:14px 0 18px">${KIND[w.kind]} · ${STAT[w.status]} · ${pl(t,'palabra','palabras')}${w.goal?` de ${n$(w.goal)}`:''}</p><div class="row"><button class="main" data-a="newtext" data-id="${id}">Añadir ${u[0]}</button>${t?`<button data-a="read" data-id="${id}">Leer</button><button data-a="export" data-id="${id}">Descargar</button>`:''}${id==='cuaderno'?'':`<button data-a="editwork" data-id="${id}">Editar obra</button>`}</div></div></section>
- <section class="band"><div class="in"><h2>${u[1][0].toUpperCase()+u[1].slice(1)}</h2>${p.length?`<div class="list">${p.map((x,i)=>`<div class="item"><div><a href="#texto-${x.id}">${esc(x.title||'Sin título')}</a>${x.note?`<p class="wt">${esc(x.note)}</p>`:''}<p class="soft">${pl(num(x.words),'palabra','palabras')} · ${STAT[x.status]||'Borrador'} · <button class="link" data-a="edittext" data-id="${x.id}" style="min-height:0;padding:0;font-weight:500">Opciones</button></p></div><div class="mv"><button data-a="mv" data-id="${x.id}" data-d="-1" aria-label="Subir"${i?'':' disabled'}>↑</button> <button data-a="mv" data-id="${x.id}" data-d="1" aria-label="Bajar"${i<p.length-1?'':' disabled'}>↓</button></div></div>`).join('')}</div>`:`<p class="empty">Aún no hay ${u[1]}. Puedes añadir varios solo con el título para tener el esqueleto.</p>`}</div></section>
- ${id==='cuaderno'?'':`<section class="band" style="padding-top:0"><div class="in"><div class="row sp"><h2>Fichas</h2><button data-a="card" data-work="${id}">Añadir ficha</button></div>${cardsV(id)}</div></section>`}`}
-const cardsV=id=>{const c=S.cards.filter(x=>x.work===id);return c.length?Object.entries(CARD).map(([k,v])=>{const l=c.filter(x=>x.type===k).sort((a,b)=>a.name.localeCompare(b.name,'es'));return l.length?`<h3 style="margin-top:24px">${v}</h3><div class="cards">${l.map(x=>`<div><strong>${esc(x.name)}</strong><p class="wt">${esc(x.text)}</p><button class="link" data-a="card" data-id="${x.id}">Editar</button></div>`).join('')}</div>`:''}).join(''):'<p class="empty">Personajes, lugares, hilos de la trama y notas. También las tendrás a mano mientras escribes.</p>'};
-const missing=()=>`<section class="band"><div class="in"><h1>No encontramos este texto</h1><p style="margin:12px 0 20px">Puede que lo hayas borrado en otro dispositivo.</p><a href="#obras" style="color:inherit">Volver a tus obras</a></div></section>`;
+const byN=(a,b)=>num(a.n)-num(b.n)||num(a.at)-num(b.at),cardsOf=(id,t)=>S.cards.filter(c=>c.work===id&&c.type===t).sort(byN);
+const face=c=>`<span class="face c${Math.max(0,cardsOf(c.work,'personaje').findIndex(x=>x.id===c.id))%4}" aria-hidden="true">${esc([...(c.name||'?')][0].toUpperCase())}</span>`;
+// Capítulos donde aparece el nombre completo o el nombre de pila
+function named(c){const f=(c.name||'').trim(),a=f.split(/\s+/).find(x=>x.length>2&&!/^(el|la|los|las|don|doña|señora?|sr|sra|tía|tío|del)\.?$/i.test(x)),l=[f,a].filter(Boolean).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));if(!l.length)return[];
+ const re=new RegExp('(?<!\\p{L})(?:'+l.join('|')+')(?!\\p{L})','u');return parts(c.work).filter(t=>re.test(flat(lines(t.body))))}
+function workV(id,tab){
+ const w=work(id);if(!w)return missing();const u=UNIT[w.kind],U=u[1][0].toUpperCase()+u[1].slice(1),cu=id==='cuaderno',t=total(id),p=parts(id);
+ const T=cu?{textos:U}:{resumen:'Sinopsis',textos:U,...Object.fromEntries(Object.entries({personaje:['personajes','Personajes'],lugar:['lugares','Lugares'],trama:['trama','Trama'],nota:['notas','Notas']}).filter(([k])=>w.kind!=='poesia'||k==='nota'||cardsOf(id,k).length).map(x=>x[1]))};
+ if(!T[tab])tab=cu?'textos':'resumen';const type={personajes:'personaje',lugares:'lugar',trama:'trama',notas:'nota'}[tab],nx=[...p].sort((a,b)=>num(b.upd)-num(a.upd))[0];
+ return `<section class="band ${w.kind==='poesia'?'pink':'blue'}"><div class="in"><a href="#obras" style="color:inherit">Proyectos</a><h1 style="margin:14px 0 8px">${esc(w.title)}</h1>${w.logline?`<p class="wt" style="max-width:60ch;font:400 21px/1.4 var(--serif)">${esc(w.logline)}</p>`:''}
+ <p style="margin:12px 0 18px">${KIND[w.kind]} · ${STAT[w.status]} · ${pl(t,'palabra','palabras')}${w.goal?` de ${n$(w.goal)}`:''}</p><div class="row">${nx?`<button class="main" data-a="edit" data-id="${nx.id}">Seguir escribiendo</button>`:`<button class="main" data-a="newtext" data-id="${id}">Empezar a escribir</button>`}${t?`<button data-a="read" data-id="${id}">Leer</button>`:''}<button data-a="export" data-id="${id}">Descargar</button>${cu?'':`<button data-a="editwork" data-id="${id}">Ajustes</button>`}</div></div></section>
+ ${cu?'':`<div class="tabs"><div class="in" role="navigation" aria-label="Partes del proyecto">${Object.entries(T).map(([k,v])=>{const y={personajes:'personaje',lugares:'lugar',trama:'trama',notas:'nota'}[k],n=k==='textos'?p.length:y?cardsOf(id,y).length:0;return`<a href="#obra-${id}--${k}"${k===tab?' aria-current="page"':''}>${v}${n?' '+n:''}</a>`}).join('')}</div></div>`}
+ <section class="band"><div class="in">${tab==='resumen'?sumV(w):tab==='textos'?textsV(w,u,U,p):cardList(w,type,T[tab])}</div></section>`}
+const saved='<span class="soft" id="st" role="status">Se guarda solo</span>';
+function sumV(w){const c=cardsOf(w.id,'personaje');return `<div class="sum"><div class="fs"><div class="row sp"><h2>Sinopsis</h2>${saved}</div>${fld('works',w,WF[0])}${fld('works',w,WF[1],1)}${fld('works',w,WG[4])}</div>
+ <div class="fs">${(w.kind==='poesia'?[WG[3]]:WG.slice(0,4)).map(f=>fld('works',w,f)).join('')}${w.kind==='poesia'?'':`<div><h3>Quién sale</h3>${c.length?`<div class="who" style="grid-template-columns:minmax(0,1fr);gap:16px;margin-top:14px">${c.slice(0,5).map(who1).join('')}</div>`:'<p class="soft" style="margin:6px 0 12px">Todavía nadie. Empieza por quien más te intrigue.</p>'}<button data-a="newcard" data-work="${w.id}" data-t="personaje" style="margin-top:16px">Añadir personaje</button></div>`}</div></div>`}
+const who1=c=>`<a href="#ficha-${c.id}">${face(c)}<span><strong>${esc(c.name)}</strong><span class="soft">${esc([c.role,c.age&&(/^\d+$/.test(c.age)?c.age+' años':c.age)].filter(Boolean).join(', ')||'Sin papel todavía')}</span>${c.want?`<br>Quiere: ${esc(c.want.slice(0,90))}${c.want.length>90?'…':''}`:''}</span></a>`;
+const textsV=(w,u,U,p)=>`<div class="row sp"><h2>${U}</h2><button class="main" data-a="newtext" data-id="${w.id}">Añadir ${u[0]}</button></div>${p.length?`<div class="list">${p.map((x,i)=>`<div class="item"><div><a href="#texto-${x.id}">${esc(x.title||'Sin título')}</a>${x.note?`<p class="wt">${esc(x.note)}</p>`:''}<p class="soft">${pl(num(x.words),'palabra','palabras')} · ${STAT[x.status]||'Borrador'} · <button class="link" data-a="edittext" data-id="${x.id}" style="min-height:0;padding:0;font-weight:500">Opciones</button></p></div>${mvb('mv',x.id,i,p.length)}</div>`).join('')}</div>`:`<p class="empty">Aún no hay ${u[1]}. Puedes añadir varios solo con el título para tener el esqueleto.</p>`}`;
+const mvb=(a,id,i,n)=>`<div class="mv"><button data-a="${a}" data-id="${id}" data-d="-1" aria-label="Subir"${i?'':' disabled'}>↑</button> <button data-a="${a}" data-id="${id}" data-d="1" aria-label="Bajar"${i<n-1?'':' disabled'}>↓</button></div>`;
+function cardList(w,t,title){const l=cardsOf(w.id,t),none={personaje:'Crea a tu protagonista. Con el nombre basta; lo demás se descubre escribiendo.',lugar:'La casa, el pueblo, la estación. Los sitios donde pasan las cosas.',trama:'Los momentos que sostienen la historia, en orden. Podrás marcarlos cuando estén escritos.',nota:'Documentación, frases sueltas, dudas por resolver.'}[t];
+ return `<div class="row sp"><h2>${title}</h2><button class="main" data-a="newcard" data-work="${w.id}" data-t="${t}">Añadir ${ONE[t]}</button></div>${!l.length?`<p class="empty">${none}</p>`:t==='personaje'?`<div class="who">${l.map(who1).join('')}</div>`:`<div class="list">${l.map((c,i)=>`<div class="item"><div><a href="#ficha-${c.id}"${c.done?' class="done"':''}>${esc(c.name)}</a>${c.text||c.look?`<p class="wt">${esc((c.text||c.look).slice(0,220))}</p>`:''}${t==='trama'?`<button class="link" data-a="donecard" data-id="${c.id}">${c.done?'Marcar como pendiente':'Marcar como escrito'}</button>`:''}</div>${mvb('mvcard',c.id,i,l.length)}</div>`).join('')}</div>`}`}
+const TAB={personaje:'personajes',lugar:'lugares',trama:'trama',nota:'notas'};
+function cardV(id){const c=S.cards.find(x=>x.id===id),w=c&&work(c.work);if(!c||!w)return missing();const F=FLD[c.type],sh=F.filter(f=>f[3]),lg=F.filter(f=>!f[3]),m=/personaje|lugar/.test(c.type)?named(c):[];
+ return `<section class="band pink"><div class="in"><a href="#obra-${c.work}--${TAB[c.type]}" style="color:inherit">${esc(w.title)}: ${CARD[c.type].toLowerCase()}</a><div class="row" style="flex-wrap:nowrap;gap:20px;margin-top:16px">${c.type==='personaje'?face(c):''}<input class="name" id="f-${id}-name" data-f="cards/${id}/name" value="${esc(c.name)}" aria-label="Nombre" autocomplete="off"></div>${m.length?`<p style="margin-top:14px">Se nombra en ${m.map(t=>`<a href="#texto-${t.id}" style="color:inherit">${esc(t.title||'Sin título')}</a>`).join(', ')}</p>`:''}</div></section>
+ <section class="band"><div class="in"><div class="row sp" style="margin-bottom:18px">${saved}<button class="link danger" data-a="delcard" data-id="${id}">Borrar ${ONE[c.type]}</button></div>${sh.length?`<div class="fg" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:20px">${sh.map(f=>fld('cards',c,f)).join('')}</div>`:''}<div class="${lg.length>1?'fg':'fs'}">${lg.map(f=>fld('cards',c,f)).join('')}</div></div></section>`}
+// Panel de consulta dentro del editor
+const cardsV=id=>Object.entries(CARD).map(([k,v])=>{const l=cardsOf(id,k);return l.length?`<h3 style="margin-top:24px">${v}</h3><div class="cards" style="grid-template-columns:minmax(0,1fr)">${l.map(x=>`<div><strong${x.done?' class="done"':''}>${esc(x.name)}</strong>${FLD[k].filter(f=>x[f[0]]).map(f=>`<p class="wt">${f[0]==='text'?'':`<span class="soft">${f[1]}:</span> `}${esc(x[f[0]])}</p>`).join('')}<button class="link" data-a="card" data-id="${x.id}">Editar</button></div>`).join('')}</div>`:''}).join('')||'<p class="empty">Aún no hay fichas en este proyecto.</p>';
+const missing=()=>`<section class="band"><div class="in"><h1>No encontramos este texto</h1><p style="margin:12px 0 20px">Puede que lo hayas borrado en otro dispositivo.</p><a href="#obras" style="color:inherit">Volver a tus proyectos</a></div></section>`;
 const ideasV=()=>`<section class="blue band"><div class="in"><h1>Para la página en blanco</h1><div style="max-width:780px">${sparkBox()}</div></div></section><section class="band"><div class="in two"><div><h2 style="margin-bottom:12px">Nueva idea</h2>${ideaBox()}</div><div><h2>Tu cajón de ideas</h2>${S.ideas.length?`<div class="list">${[...S.ideas].sort((a,b)=>num(b.at)-num(a.at)).map(i=>`<div><p class="wt" style="font:400 20px/1.4 var(--serif)">${esc(i.text)}</p><div class="row"><button class="link" data-a="useidea" data-id="${i.id}">Escribir</button><button class="link" data-a="editidea" data-id="${i.id}">Editar</button><button class="link danger" data-a="delidea" data-id="${i.id}">Borrar</button></div></div>`).join('')}</div>`:'<p class="empty">Está vacío. Apunta lo primero que se te ocurra; ya decidirás después si sirve.</p>'}</div></div></section>`;
-function libV(){const l=S.works.filter(w=>w.status==='terminado').sort((a,b)=>num(b.at)-num(a.at));return `<section class="band"><div class="in"><h1>Tu biblioteca</h1>${l.length?`<div class="books">${l.map(w=>cover(w,'leer')).join('')}</div>`:'<p class="empty">Cuando marques una obra como terminada, aparecerá aquí para releerla con calma o descargarla.</p><button data-a="goworks">Ver mis obras</button>'}</div></section>`}
+function libV(){const l=S.works.filter(w=>w.status==='terminado').sort((a,b)=>num(b.at)-num(a.at));return `<section class="band"><div class="in"><h1>Tu biblioteca</h1>${l.length?`<div class="books">${l.map(w=>cover(w,'leer')).join('')}</div>`:'<p class="empty">Cuando marques un proyecto como terminado, aparecerá aquí para releerla con calma o descargarla.</p><button data-a="goworks">Ver mis proyectos</button>'}</div></section>`}
 function readV(id){const w=work(id);if(!w)return missing();const p=parts(id).filter(t=>num(t.words)),a=cfg().author;return `<div class="bartop"><button data-a="back">Volver</button><span class="g"></span><button data-a="export" data-id="${id}">Descargar</button></div><article class="page read" style="--fs:${cfg().fs}px"><h1>${esc(w.title)}</h1>${a?`<p class="by">${esc(a)}</p>`:''}${p.map(t=>`${p.length>1||t.title!==w.title?`<h2>${esc(t.title||'')}</h2>`:'<br><br>'}<div class="txt ${w.kind==='poesia'?'poesia':''}" style="min-height:0">${html(lines(t.body))}</div>`).join('')}</article>`}
 function setV(){const c=cfg();return `<section class="band"><div class="in two"><div><h1>Ajustes</h1><form id="setf" style="display:grid;gap:16px;margin-top:22px"><label>Palabras al día<input id="s-goal" type="number" min="1" max="20000" value="${c.goal}" required></label><label>Nombre con el que firmas<input id="s-author" value="${esc(c.author)}" placeholder="Aparece en el Word y el PDF"></label><button class="main" style="justify-self:start">Guardar ajustes</button></form></div>
- <div><h2>Tus textos</h2><p style="margin:12px 0 18px">${esc(who)}</p><div class="row"><button data-a="backup">Descargar copia</button><button data-a="import">Recuperar una copia</button>${logout?'<button data-a="logout">Cerrar sesión</button>':''}</div><input type="file" id="file" accept=".json,application/json" hidden><p class="soft" style="margin-top:14px">La copia incluye obras, textos, fichas, ideas y días escritos. Al recuperarla se añade lo que falte, sin tocar lo que ya tienes.</p></div></div></section>`}
+ <div><h2>Tus textos</h2><p style="margin:12px 0 18px">${esc(who)}</p><div class="row"><button data-a="backup">Descargar copia</button><button data-a="import">Recuperar una copia</button>${logout?'<button data-a="logout">Cerrar sesión</button>':''}</div><input type="file" id="file" accept=".json,application/json" hidden><p class="soft" style="margin-top:14px">La copia incluye proyectos, textos, fichas, ideas y días escritos. Al recuperarla se añade lo que falte, sin tocar lo que ya tienes.</p></div></div></section>`}
 
 function render(){
- if(!mode)return;const[r,id]=route();
+ if(!mode)return;const[r,id,tab]=route();fsave();
  if(E&&!(r==='texto'&&id===E.id))close();
  const ed=r==='texto',bare=ed||r==='leer';$('nav').hidden=bare;if(bare)$('acct').hidden=true;else if(!window.claude?.use){if(mode==='local')$('acct').hidden=$('login').hidden;else guest()}
- document.querySelectorAll('nav a').forEach(a=>{const h=a.hash.slice(1);(h===r||h==='obras'&&r==='obra')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ document.querySelectorAll('nav a').forEach(a=>{const h=a.hash.slice(1);(h===r||h==='obras'&&/obra|ficha/.test(r))?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
  if(ed){if(!E)openText(id);return}
  const f=document.activeElement,keep={};$('view').querySelectorAll('input[id],textarea[id]').forEach(e=>{if(e.type!=='file')keep[e.id]=[e.value,e.defaultValue]});const sel=f?.id&&f.selectionStart;
- $('view').innerHTML=r==='obra'?workV(id):r==='leer'?readV(id):({escritorio:desk,obras:worksV,ideas:ideasV,biblioteca:libV,ajustes:setV})[r]();
+ $('view').innerHTML=r==='obra'?workV(id,tab):r==='ficha'?cardV(id):r==='leer'?readV(id):({escritorio:desk,obras:worksV,ideas:ideasV,biblioteca:libV,ajustes:setV})[r]();
  for(const k in keep){const e=$(k);if(e&&keep[k][0]!==keep[k][1])e.value=keep[k][0]}
+ document.querySelectorAll('.fl textarea').forEach(grow);const ct=document.querySelector('.tabs a[aria-current]');if(ct)ct.parentNode.scrollLeft=ct.offsetLeft-ct.parentNode.offsetLeft-90;
  const i=$('idea');if(i&&!i.value)i.value=LS.get('tinta.idea')||'';
  if(f?.id&&keep[f.id]&&$(f.id)){$(f.id).focus();try{$(f.id).setSelectionRange(sel,sel)}catch{}}}
-let rt;const refresh=()=>{clearTimeout(rt);rt=setTimeout(()=>{if(!E)render();else{bottom();if(!$('side').hidden)side()}},60)};
+// Campos que se guardan solos al escribir. Mientras uno tiene el foco no se redibuja la página.
+let late=false,ft;const fq=new Map(),grow=e=>{e.style.height='auto';e.style.height=e.scrollHeight+2+'px'};
+function fsave(){clearTimeout(ft);for(const[p,ch]of[...fq]){fq.delete(p);const[k,id]=p.split('/'),o=S[k].find(x=>x.id===id);if(!o)continue;for(const x in ch)if(!ch[x].trim()&&/^(title|name)$/.test(x))delete ch[x];if(Object.keys(ch).length)safe(patch(k,id,ch))}}
+document.addEventListener('input',e=>{const f=e.target.dataset?.f;if(!f)return;const[k,id,x]=f.split('/'),p=k+'/'+id;fq.set(p,{...fq.get(p),[x]:e.target.value});if(e.target.tagName==='TEXTAREA')grow(e.target);status('Escribiendo…');clearTimeout(ft);ft=setTimeout(fsave,700)});
+document.addEventListener('focusout',e=>{if(!e.target.dataset?.f)return;const t=e.target;fsave();t.defaultValue=t.value;if(late)setTimeout(refresh,400)});
+const fld=(k,o,[x,l,h,short],big)=>{const a=`id="f-${o.id}-${x}" data-f="${k}/${o.id}/${x}" placeholder="${esc(h)}"`;return`<label class="fl${big?' big':''}">${esc(l)}${short?`<input ${a} value="${esc(o[x])}" autocomplete="off">`:`<textarea ${a} rows="2">${esc(o[x])}</textarea>`}</label>`};
+let rt;const refresh=()=>{clearTimeout(rt);rt=setTimeout(()=>{if(!E&&document.activeElement?.dataset.f){late=true;return}late=false;if(!E)render();else{bottom();if(!$('side').hidden)side()}},60)};
 function ready(){const d=drafts();for(const id in d){const t=text(id);if(!t||num(t.upd)>=d[id].at){if(t)delete d[id];continue}
   // Quedó algo sin guardar al cerrar: se recupera, y si otro dispositivo lo cambió, esa versión se conserva
   if(t.rev!==d[id].rev)safe(keepV(t,'Versión de otro dispositivo'));const b=html(lines(d[id].body));safe(put('texts',id,{...t,title:d[id].title,body:b,words:count(flat(lines(b))),upd:d[id].at,rev:uid()}))}
@@ -307,7 +355,7 @@ const ph=k=>k==='poesia'?'Primer verso…':'Empieza por cualquier frase…';
 function openText(id){
  const t=text(id);if(!t){$('nav').hidden=false;$('view').innerHTML=missing();return}
  const w=work(t.work),k=w?.kind||'relato',c=cfg();E={id,k,rev:t.rev,mine:new Set([t.rev]),dirty:false,last:num(t.words),paste:0,hist:new Map()};
- $('view').innerHTML=`<div class="bartop"><button data-a="toWork">← ${esc(w?.title||'Obras')}</button><span class="soft" id="st" role="status" style="font-size:15px;white-space:nowrap">Guardado</span><span class="g"></span>
+ $('view').innerHTML=`<div class="bartop"><button data-a="toWork">← ${esc(w?.title||'Proyectos')}</button><span class="soft" id="st" role="status" style="font-size:15px;white-space:nowrap">Guardado</span><span class="g"></span>
  <button data-a="cmd" data-c="italic" aria-label="Cursiva" title="Cursiva (Ctrl+I)"><i>C</i></button><button data-a="cmd" data-c="bold" aria-label="Negrita" title="Negrita (Ctrl+B)">N</button><button data-a="ins" data-t="—" title="Raya de diálogo (también con --)" aria-label="Insertar raya">—</button><button data-a="ins" data-t="«»" aria-label="Insertar comillas">« »</button><button data-a="cmd" data-c="undo" aria-label="Deshacer" title="Deshacer (Ctrl+Z)">↶</button><button data-a="cmd" data-c="redo" aria-label="Rehacer">↷</button><button data-a="fs" data-d="-1" aria-label="Letra más pequeña">A−</button><button data-a="fs" data-d="1" aria-label="Letra más grande">A+</button>
  ${k==='poesia'?`<button data-a="syl" id="sylb" aria-pressed="${!!c.syl}">Sílabas</button>`:''}<button data-a="stuck">Atasco</button><button data-a="sprint">Cronómetro</button>${t.work==='cuaderno'?'':'<button data-a="side">Fichas</button>'}<button data-a="vers">Versiones</button><button data-a="edittext" data-id="${id}">Opciones</button><button data-a="solo">Solo texto</button></div>
  <div class="page" style="--fs:${c.fs}px" id="pg"><div id="hint" class="hint" hidden></div><input id="tt" aria-label="Título" placeholder="Título" value="${esc(t.title)}" autocomplete="off"><div id="ed" class="txt ${k==='poesia'?'poesia':''} ${c.syl&&k==='poesia'?'syl':''}" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Texto" spellcheck="true" lang="es"></div></div>
@@ -358,7 +406,7 @@ function bottom(s,n){if(!$('b1'))return;const w=dayW(key()),g=cfg().goal||300;if
  if(E&&!E.done&&w>=g&&E.last&&E.dirty){E.done=1;if(!LS.get('tinta.meta')||LS.get('tinta.meta')!==key()){LS.try('tinta.meta',key());toast('Meta de hoy cumplida')}}
  const v=s.split('\n').filter(x=>x.trim()).length;$('b3').textContent=E.k==='poesia'?`${pl(v,'verso','versos')}, ${pl(s.trim()?s.trim().split(/\n\s*\n/).length:0,'estrofa','estrofas')}`:`${pl(n,'palabra','palabras')}, ${pl(Math.max(1,Math.round(n/230)),'minuto','minutos')} de lectura`}
 function hint(t,more){const h=$('hint');h.innerHTML=`<p>${esc(t)}</p><div class="row">${more?'<button data-a="stuck">Otra pregunta</button>':''}<button data-a="nohint">Ocultar</button></div>`;h.hidden=false}
-const side=()=>{$('side').innerHTML=`<div class="row sp"><h2>Fichas</h2><button data-a="side">Cerrar</button></div><button data-a="card" data-work="${text(E.id)?.work}" style="margin-top:12px">Añadir ficha</button>${text(E.id)?.note?`<h3 style="margin-top:22px">Qué pasa aquí</h3><p class="wt">${esc(text(E.id).note)}</p>`:''}${cardsV(text(E.id)?.work)}`};
+const side=()=>{$('side').innerHTML=`<div class="row sp"><h2>Fichas</h2><button data-a="side">Cerrar</button></div><button data-a="card" data-work="${text(E.id)?.work}" style="margin-top:12px">Añadir ficha</button>${text(E.id)?.note?`<h3 style="margin-top:22px">Qué pasa aquí</h3><p class="wt">${esc(text(E.id).note)}</p>`:''}${work(text(E.id)?.work)?.syn?`<h3 style="margin-top:22px">Sinopsis</h3><p class="wt">${esc(work(text(E.id).work).syn)}</p>`:''}${cardsV(text(E.id)?.work)}`};
 setInterval(()=>{const b=$('b2');if(!timer){if(b?.textContent)b.textContent='';return}const s=Math.max(0,Math.ceil((timer.end-Date.now())/1000));if(b)b.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
  if(!s){const n=Math.max(0,dayW(key())-timer.w);timer=null;toast(`Tiempo. Has escrito ${pl(n,'palabra','palabras')}.`)}},1000);
 
@@ -400,16 +448,18 @@ async function pdf(w,ts,author){
    for(const a of words){const max=WD-(poem?(first?0:18):(first&&pi?16:0)),x=ww(a);if(ln.length&&used+sp+x>max)flushL(false);used+=(ln.length?sp:0)+x;ln.push(a)}
    if(ln.length)flushL(true)})});
  folio();return[d.output('blob'),lost]}
+function dossier(w){const P=(a,b)=>s$(b).split('\n').map((x,i)=>a&&!i?[{t:a+': ',b:true},{t:x}]:x?[{t:x}]:[]),out=[],sy=[...WF,...WG].filter(f=>w[f[0]]).flatMap(f=>P(f[1],w[f[0]]));if(sy.length)out.push({title:'Sinopsis',body:html(sy)});
+ for(const k in CARD){const l=cardsOf(w.id,k);if(l.length)out.push({title:CARD[k],body:html(l.flatMap((c,i)=>[...(i?[[]]:[]),[{t:c.name,b:true}],...FLD[k].filter(f=>c[f[0]]).flatMap(f=>P(f[0]==='text'?'':f[1],c[f[0]]))]))})}return out}
 async function exportW(id,only){
- const w=work(id),l=parts(id).filter(t=>num(t.words));if(!l.length)return toast('Aún no hay texto que descargar.');
- const v=await ask('Descargar',[['f','Formato','docx',{docx:'Word: A4, Times 12, doble espacio',pdf:'PDF: páginas de libro A5'}],['p','Qué incluir',only&&l.some(t=>t.id===only)?only:'*',{'*':'La obra completa',...Object.fromEntries(l.map(t=>[t.id,t.title||'Sin título']))}],['a','Firmado por',cfg().author,'','Déjalo vacío si va a un concurso con plica o seudónimo aparte.']],'Descargar');
- if(!v)return;const ts=v.p==='*'?l:l.filter(t=>t.id===v.p),o=v.p==='*'?w:{...w,title:ts[0].title||w.title},n=fname(o.title);
+ const w=work(id),l=parts(id).filter(t=>num(t.words)),dos=dossier(w);if(!l.length&&!dos.length)return toast('Aún no hay nada que descargar.');
+ const v=await ask('Descargar',[['f','Formato','docx',{docx:'Word: A4, Times 12, doble espacio',pdf:'PDF: páginas de libro A5'}],['p','Qué incluir',only&&l.some(t=>t.id===only)?only:'*',{...(l.length?{'*':'Todo el texto'}:{}),...(dos.length?{dossier:'Dossier: sinopsis, personajes y fichas'}:{}),...Object.fromEntries(l.map(t=>[t.id,t.title||'Sin título']))}],['a','Firmado por',cfg().author,'','Déjalo vacío si va a un concurso con plica o seudónimo aparte.']],'Descargar');
+ if(!v)return;const D=v.p==='dossier',ts=D?dos:v.p==='*'?l:l.filter(t=>t.id===v.p),o=D?{title:w.title+': dossier',kind:'novela'}:v.p==='*'?w:{...w,title:ts[0].title||w.title},n=fname(o.title);
  try{if(v.f==='docx')await saveFile(n+'.docx',docx(o,ts,v.a));else{toast('Componiendo el PDF…');const[b,lost]=await pdf(o,ts,v.a);await saveFile(n+'.pdf',b);if(lost)toast(`El PDF no admite ${pl(lost,'carácter','caracteres')} de este texto, como emojis u otros alfabetos. En Word sí aparecen.`)}}catch{toast('No se pudo crear el archivo. Comprueba la conexión y vuelve a probar.')}}
 
 // ───── Acciones ─────
-async function delText(id){const t=text(id);if(!t)return;if(E?.id===id){save();E.dirty=false;const w=t.work;E=null;$('side').hidden=true;document.body.classList.remove('sided','solo');go('obra-'+w)}const copy=clone(text(id)),a=drafts();delete a[id];LS.try('tinta.drafts',a);await put('texts',id,null);render();
+async function delText(id){const t=text(id);if(!t)return;if(E?.id===id){save();E.dirty=false;const w=t.work;E=null;$('side').hidden=true;document.body.classList.remove('sided','solo');go('obra-'+w+'--textos')}const copy=clone(text(id)),a=drafts();delete a[id];LS.try('tinta.drafts',a);await put('texts',id,null);render();
  const purge=setTimeout(async()=>{try{for(const v of await find('versions','text',id))safe(del('versions',v.id))}catch{}},9500);toast('Texto borrado',['Deshacer',()=>{clearTimeout(purge);safe(put('texts',id,copy));render()}])}
-const wf=(w={})=>[['title','Título',w.title||'','req'],['kind','Tipo',w.kind||'novela',{novela:'Novela o texto largo',relato:'Relato corto',poesia:'Poesía o canciones'}],['status','Estado',w.status||'borrador',STAT],['goal','Extensión que buscas, en palabras',w.goal||'','num','Opcional. Como orientación: un relato, unas 3.000; una novela, unas 80.000.'],['syn','De qué va',w.syn||'','area']];
+const wf=(w={})=>[['title','Título',w.title||'','req'],['kind','Tipo',w.kind||'novela',{novela:'Novela o texto largo',relato:'Relato corto',poesia:'Poesía o canciones'}],['status','Estado',w.status||'borrador',STAT],['goal','Extensión que buscas, en palabras',w.goal||'','num','Opcional. Como orientación: un relato, unas 3.000; una novela, unas 80.000.'],['syn','Sinopsis',w.syn||'','area','De qué va, a grandes rasgos. Podrás ampliarla después.']];
 const A={
  shut:()=>shut(null),formdel:()=>shut('del'),goworks:()=>go('obras'),back:()=>history.length>1?history.back():go('biblioteca'),
  edit:b=>go('texto-'+b.id),read:b=>go('leer-'+b.id),export:b=>exportW(b.id),
@@ -423,18 +473,24 @@ const A={
  useidea(b){const i=S.ideas.find(x=>x.id===b.id);if(i)newText('cuaderno',i.text.split('\n')[0].slice(0,50),i.text)},
  async editidea(b){const i=S.ideas.find(x=>x.id===b.id),v=await ask('Editar idea',[['text','Idea',i.text,'area']]);if(v?.text){await put('ideas',b.id,{...i,...v});render()}},
  async delidea(b){const i=clone(S.ideas.find(x=>x.id===b.id));await del('ideas',b.id);render();toast('Idea borrada',['Deshacer',()=>{safe(put('ideas',b.id,i));render()}])},
- async newwork(){const v=await ask('Nueva obra',wf(),'Crear obra');if(!v)return;const id=uid();await put('works',id,{...v,goal:num(v.goal),at:Date.now()});go('obra-'+id)},
- async editwork(b){const w=work(b.id),v=await ask('Editar obra',wf(w),'Guardar',{del:'Borrar obra'});if(!v)return;
-  if(v==='del'){const n=S.texts.filter(t=>t.work===b.id).length;if(!await ask('Borrar «'+w.title+'»',[],'Borrar obra',{info:n?`Se borrarán también ${pl(n,'texto','textos')} y sus fichas. Podrás deshacerlo durante unos segundos.`:'Se borrarán también sus fichas.'}))return;
-   const keep=[['works',b.id,clone(w)],...['texts','cards'].flatMap(k=>S[k].filter(x=>x.work===b.id).map(x=>[k,x.id,clone(x)]))];for(const x of keep)safe(put(x[0],x[1],null));go('obras');toast('Obra borrada',['Deshacer',()=>{for(const x of keep)safe(put(...x));render()}]);return}
-  await put('works',b.id,{...w,...v,goal:num(v.goal)});render();if(v.status==='terminado'&&w.status!=='terminado')toast('Obra terminada. Ya está en tu biblioteca.')},
+ async newwork(){const v=await ask('Nuevo proyecto',wf().filter(f=>f[0]!=='status'),'Crear proyecto');if(!v)return;const id=uid();await put('works',id,{...v,goal:num(v.goal),at:Date.now()});go('obra-'+id)},
+ async editwork(b){const w=work(b.id),v=await ask('Ajustes del proyecto',wf(w),'Guardar',{del:'Borrar proyecto'});if(!v)return;
+  if(v==='del'){const n=S.texts.filter(t=>t.work===b.id).length;if(!await ask('Borrar «'+w.title+'»',[],'Borrar proyecto',{info:n?`Se borrarán también ${pl(n,'texto','textos')} y sus fichas. Podrás deshacerlo durante unos segundos.`:'Se borrarán también sus fichas.'}))return;
+   const keep=[['works',b.id,clone(w)],...['texts','cards'].flatMap(k=>S[k].filter(x=>x.work===b.id).map(x=>[k,x.id,clone(x)]))];for(const x of keep)safe(put(x[0],x[1],null));go('obras');toast('Proyecto borrado',['Deshacer',()=>{for(const x of keep)safe(put(...x));render()}]);return}
+  await put('works',b.id,{...w,...v,goal:num(v.goal)});render();if(v.status==='terminado'&&w.status!=='terminado')toast('Proyecto terminado. Ya está en tu biblioteca.')},
  async newtext(b){const w=work(b.id),v=await ask('Añadir '+UNIT[w.kind][0],[['title','Título',w.kind==='novela'?'Capítulo '+(parts(b.id).length+1):parts(b.id).length||w.kind!=='relato'?'':w.title],['note',w.kind==='poesia'?'Nota para ti':'Qué pasa aquí','','area','Opcional. Lo verás en Fichas mientras escribes.']],'Empezar a escribir');if(v)newText(b.id,v.title,'',{note:v.note})},
  async edittext(b){if(E)save();const t=text(b.id),v=await ask('Opciones del texto',[['title','Título',t.title],['note','Qué pasa aquí',t.note,'area'],['status','Estado',t.status,STAT],['work','Guardado en',t.work,{cuaderno:'Cuaderno',...Object.fromEntries(S.works.map(w=>[w.id,w.title]))}]],'Guardar',{del:'Borrar texto'});if(!v)return;if(v==='del')return delText(b.id);
   if(v.work!==t.work)v.n=Math.max(0,...parts(v.work).map(x=>num(x.n)))+1;await put('texts',b.id,{...text(b.id),...v});if(E){E=null;$('side').hidden=true;document.body.classList.remove('sided')}render()},
  mv(b){const t=text(b.id),l=parts(t.work),i=l.findIndex(x=>x.id===b.id),j=i+ +b.d;if(!l[j])return;[l[i],l[j]]=[l[j],l[i]];l.forEach((x,n)=>{if(num(x.n)!==n+1)safe(put('texts',x.id,{...x,n:n+1}))});render()},
- async card(b){const c=S.cards.find(x=>x.id===b.id),v=await ask(c?'Editar ficha':'Nueva ficha',[['type','Tipo',c?.type||'personaje',{personaje:'Personaje',lugar:'Lugar',trama:'Trama',nota:'Nota'}],['name','Nombre',c?.name||'','req'],['text','Detalles',c?.text||'','area','Para un personaje: qué quiere, qué teme, qué esconde, cómo habla.']],'Guardar',c?{del:'Borrar ficha'}:{});if(!v)return;
-  if(v==='del'){const k=clone(c);await del('cards',c.id);toast('Ficha borrada',['Deshacer',()=>{safe(put('cards',k.id,k));refresh()}])}else await put('cards',c?.id||uid(),{work:c?.work||b.work,at:c?.at||Date.now(),...v});refresh()},
- toWork(){const w=text(E.id)?.work;close();go(w?'obra-'+w:'obras')},cmd(b){$('ed').focus();document.execCommand(b.c)},
+ async newcard(b){const v=await ask(NEW[b.t],[['name',b.t==='nota'||b.t==='trama'?'Título':'Nombre','','req'],...(b.t==='personaje'?[['role','Papel en la historia','','','Protagonista, antagonista, aliada… Opcional.']]:[])],'Crear');if(!v)return;const id=uid();await put('cards',id,{work:b.work,type:b.t,...v,n:Math.max(0,...cardsOf(b.work,b.t).map(c=>num(c.n)))+1,at:Date.now()});go('ficha-'+id)},
+ delcard(b){fsave();const k=clone(S.cards.find(x=>x.id===b.id));safe(del('cards',b.id));if(E)refresh();else go('obra-'+k.work+'--'+TAB[k.type]);toast('Ficha borrada',['Deshacer',()=>{safe(put('cards',k.id,k));refresh()}])},
+ async donecard(b){const c=S.cards.find(x=>x.id===b.id);await patch('cards',b.id,{done:!c.done});render()},
+ mvcard(b){const c=S.cards.find(x=>x.id===b.id),l=cardsOf(c.work,c.type),i=l.findIndex(x=>x.id===b.id),j=i+ +b.d;if(!l[j])return;[l[i],l[j]]=[l[j],l[i]];l.forEach((x,n)=>{if(num(x.n)!==n+1)safe(put('cards',x.id,{...x,n:n+1}))});render()},
+ // Dentro del editor las fichas se editan en un diálogo, para no salir del texto
+ async card(b){let c=S.cards.find(x=>x.id===b.id),t=c?.type;if(!c){const a=await ask('Nueva ficha',[['type','Tipo','personaje',{personaje:'Personaje',lugar:'Lugar',trama:'Trama',nota:'Nota'}]],'Continuar');if(!a)return;t=a.type}
+  const v=await ask(c?c.name:NEW[t],[['name','Nombre',c?.name||'','req'],...FLD[t].map(f=>[f[0],f[1],c?.[f[0]]||'',f[3]?'':'area'])],'Guardar',c?{del:'Borrar ficha'}:{});if(!v)return;if(v==='del')return A.delcard(b);
+  await put('cards',c?.id||uid(),{...(c||{work:b.work,type:t,at:Date.now(),n:Math.max(0,...cardsOf(b.work,t).map(x=>num(x.n)))+1}),...v});refresh()},
+ toWork(){const w=text(E.id)?.work;close();go(w?'obra-'+w+'--textos':'obras')},cmd(b){$('ed').focus();document.execCommand(b.c)},
  ins(b){$('ed').focus();document.execCommand('insertText',false,b.t);if(b.t==='«»')getSelection().modify('move','backward','character')},
  fs(b){const f=Math.min(32,Math.max(16,cfg().fs+ +b.d));$('pg').style.setProperty('--fs',f+'px');safe(put('settings','',{...S.settings,fs:f}))},
  syl(){const v=!cfg().syl;safe(put('settings','',{...S.settings,syl:v}));$('sylb').setAttribute('aria-pressed',v);$('ed').classList.toggle('syl',v);marks(parse($('ed')))},
@@ -459,7 +515,7 @@ const unsolo=()=>{document.body.classList.remove('solo');$('out').hidden=true;if
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)unsolo()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('solo'))unsolo();if((e.ctrlKey||e.metaKey)&&e.key==='s'&&E){e.preventDefault();save();toast('Tus textos se guardan solos')}});
 addEventListener('hashchange',()=>{if(dlg.open)shut(null);render();if(route()[0]!=='texto')scrollTo(0,0)});
-const leave=()=>{draft();save()};addEventListener('pagehide',leave);document.addEventListener('visibilitychange',()=>{if(document.hidden)leave()});
+const leave=()=>{fsave();draft();save()};addEventListener('pagehide',leave);document.addEventListener('visibilitychange',()=>{if(document.hidden)leave()});
 addEventListener('storage',e=>{if(e.key==='tinta.data'&&mode==='local'){const d=LS.get('tinta.data');if(d){for(const k in S)S[k]=d[k]||S[k];remote();refresh()}}});
 if(self.__test)self.__t={syll,lines,flat,count};
 connect();

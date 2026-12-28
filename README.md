@@ -1,6 +1,6 @@
 # Papel y tinta
 
-Espacio personal para escribir novelas, relatos y poemas: editor, capítulos, fichas, ideas, meta diaria de palabras y descarga en Word y PDF.
+Espacio personal para escribir novelas, relatos y poemas: proyectos con sinopsis, personajes, lugares, trama y capítulos, editor, ideas, meta diaria de palabras y descarga en Word y PDF.
 
 Toda la web está en `index.html`; no hay que instalar ni compilar nada.
 
