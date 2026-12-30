@@ -1,104 +1,104 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>Papel y tinta</title>
-<meta name="claude:search" content="Espacio personal en español para escribir novelas, relatos y poemas: editor limpio, capítulos, proyectos con sinopsis, personajes, lugares y trama, contador de sílabas, meta de palabras al día, ideas y disparadores contra la página en blanco, y descarga en Word y PDF. Un tintero se llena con lo escrito hoy y cada día deja una mancha sobre papel secante rosa. Writing app, novel planner, writing tracker, cuaderno de escritor.">
+<meta name="claude:search" content="Espacio personal en español para escribir novelas, relatos y poemas: editor limpio, capítulos, proyectos con sinopsis, personajes, lugares y trama, contador de sílabas, meta de palabras al día, ideas y disparadores contra la página en blanco, y descarga en Word y PDF. Diseño editorial sobrio, con barra lateral oscura, página blanca y un gráfico de actividad diaria. Writing app, novel planner, writing tracker, cuaderno de escritor.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#fff,#0d1033);--ink:light-dark(#12163c,#eef0ff);--soft:light-dark(#565b86,#aab0dc);--line:light-dark(#cfd4ee,#30366f);
---act:light-dark(#1f32a8,#aebaff);--onact:light-dark(#fff,#0d1033);--blue:light-dark(#1f32a8,#18257f);--deep:#0b1250;
---pink:light-dark(#fbc9c6,#4a2140);--onpink:light-dark(#12163c,#ffe3e6);--blot:light-dark(#1f32a8,#ff9fae);--red:light-dark(#c81e2b,#ff8a8f);
---sheet:light-dark(#fff,#151a49);--serif:Alegreya,Georgia,serif}
+--bg:light-dark(#fff,#14171b);--ink:light-dark(#1b1e22,#e6e8ea);--soft:light-dark(#5c636b,#9ca3ab);--line:light-dark(#dcdfe2,#30353b);
+--tint:light-dark(#f4f5f6,#1b1f24);--act:light-dark(#1f3a5c,#a9c3e2);--onact:light-dark(#fff,#14171b);--side:light-dark(#18222e,#0e1114);--red:light-dark(#9a2a2a,#e59a94);
+--sheet:light-dark(#fff,#191d22);--serif:'Source Serif 4',Georgia,serif;--sans:'Source Sans 3',system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'Alegreya Sans',system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif);line-height:1.08;text-wrap:balance}
-h1{font-size:clamp(34px,5vw,48px);font-weight:800}h2{font-size:clamp(26px,3.6vw,34px);font-weight:700}h3{font-size:21px;font-weight:700}
-.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
-.blue{background:var(--blue);color:#fff}.pink{background:var(--pink);color:var(--onpink)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif);line-height:1.15;font-weight:600;text-wrap:balance}
+h1{font-size:clamp(28px,3.4vw,36px)}h2{font-size:23px}h3{font-size:18px}
+.band{padding:clamp(24px,3vw,40px) clamp(16px,4vw,56px)}.in{max-width:1080px;margin:auto}.band+.band{border-top:1px solid var(--line)}
+.pink{background:var(--tint)}
 button,input,select,textarea{font:inherit;color:inherit}
-button{min-height:44px;border:1px solid var(--line);border-radius:4px;background:none;padding:6px 16px;font-weight:700;cursor:pointer}
-button:hover{border-color:currentColor}button:disabled{opacity:.4;cursor:default}
-.main{background:var(--act);color:var(--onact);border-color:transparent}
-.blue button{border-color:#ffffff70}.blue .main{background:#fff;color:#1f32a8}
-.pink button{border-color:currentColor}
-.link{border:0;padding:6px 0;text-decoration:underline;text-underline-offset:3px;text-align:left}
+button{min-height:44px;border:1px solid var(--line);border-radius:3px;background:none;padding:6px 15px;font-weight:600;cursor:pointer}
+button:hover{border-color:var(--soft)}button:disabled{opacity:.35;cursor:default}
+.main{background:var(--act);color:var(--onact);border-color:transparent}.main:hover{opacity:.9}
+.link{border:0;padding:6px 0;text-decoration:underline;text-decoration-color:var(--soft);text-underline-offset:3px;text-align:left}
 .danger{color:var(--red)}
-:focus-visible{outline:3px solid var(--red);outline-offset:2px}.blue :focus-visible{outline-color:#fbc9c6}
-input,select,textarea{width:100%;min-height:44px;font-size:17px;padding:8px 12px;border:1px solid var(--soft);border-radius:4px;background:var(--sheet)}
-textarea{min-height:110px;resize:vertical;line-height:1.45}
-.row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}.sp{justify-content:space-between}.soft{color:var(--soft)}
-nav{background:var(--blue);color:#fff;padding:0 max(5vw,16px)}nav .in{display:flex;gap:clamp(12px,3vw,30px);overflow-x:auto;scrollbar-width:none}
-nav a{color:#d9deff;text-decoration:none;font-weight:700;padding:14px 0 10px;min-height:48px;border-bottom:3px solid transparent;flex:none}
-nav a[aria-current]{color:#fff;border-color:#fbc9c6}
-#acct{background:#fbc9c6;color:#12163c;padding:8px max(5vw,16px);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}#acct button{border-color:#12163c}
+:focus-visible{outline:2px solid var(--act);outline-offset:2px}nav :focus-visible{outline-color:#fff}
+input,select,textarea{width:100%;min-height:44px;font-size:16px;padding:8px 12px;border:1px solid light-dark(#a9afb6,#555c64);border-radius:3px;background:var(--sheet)}
+::placeholder{color:var(--soft);opacity:.85}
+textarea{min-height:104px;resize:vertical;line-height:1.45}
+.row{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center}.sp{justify-content:space-between}.soft{color:var(--soft)}
+.bar{height:4px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--act)}
+/* Navegación */
+nav{background:var(--side);color:#fff;padding:0 16px}nav .in{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}
+nav a{color:#b9c1ca;text-decoration:none;font-weight:600;padding:13px 0 9px;min-height:46px;border-bottom:2px solid transparent;flex:none}nav a:hover{color:#fff}
+nav a[aria-current]{color:#fff;border-color:#fff}#brand,#navp,#navday{display:none}
+@media(min-width:900px){nav{position:fixed;inset:0 auto 0 0;width:232px;padding:26px 0 22px;display:flex;flex-direction:column;overflow-y:auto;z-index:4}
+nav .in{flex-direction:column;gap:0;width:100%;margin:0;overflow:visible}nav a{padding:10px 24px;border:0;min-height:44px}nav a[aria-current]{background:#ffffff17}
+#brand{display:block;font:600 21px/1.2 var(--serif);padding:0 24px 22px}
+#navp{display:block;border-top:1px solid #ffffff24;margin-top:16px;padding-top:12px}#navp p{padding:4px 24px;font-size:14px;color:#98a2ad}#navp a{display:block;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#navday{display:block;margin-top:auto;padding:20px 24px 0;font-size:15px;color:#b9c1ca}#navday .bar{background:#ffffff2e;margin-top:8px}#navday .bar i{background:#fff}
+nav:not([hidden])~main,nav:not([hidden])~#acct{margin-left:232px}}
+#acct{background:var(--tint);border-bottom:1px solid var(--line);padding:8px clamp(16px,4vw,56px);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
 /* Escritorio */
-.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(20px,5vw,72px);align-items:end}
-.sheet{background:var(--sheet);color:var(--ink);padding:clamp(22px,4vw,48px);min-height:clamp(320px,44vw,470px);display:flex;flex-direction:column;box-shadow:10px 10px 0 #0b1250;border-radius:2px}
-.sheet h1{margin-bottom:6px}.sheet .last{font:400 clamp(20px,2.4vw,25px)/1.5 var(--serif);margin:auto 0;padding:22px 0;overflow-wrap:anywhere}
-.sheet button{border-color:var(--line)}.sheet .main{background:var(--act);color:var(--onact)}
-.caret{display:inline-block;width:2px;height:1.1em;background:var(--red);vertical-align:-.2em;margin-left:3px;animation:b 1.1s steps(1) infinite}@keyframes b{50%{opacity:0}}
-.pot{text-align:center}.pot svg{width:min(100%,300px);display:block;margin:auto}.pot p{font-size:19px;margin-top:10px}
-.month{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(24px,5vw,72px);align-items:end}
-.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;margin-top:18px;text-align:center}
-.cal b{font-size:14px;font-weight:500}.cal div{height:clamp(46px,7vw,72px);display:grid;place-items:center;position:relative;font-size:14px}
-.cal i{position:absolute;inset:0;margin:auto;background:var(--blot)}.cal span{position:relative}.cal .w span{color:light-dark(#fff,#2a0d22);font-weight:700}.cal .t span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;font-weight:700}
-.figs{display:grid;gap:18px}.figs p{border-top:2px solid currentColor;padding-top:8px}.figs strong{display:block;font:800 clamp(34px,5vw,50px)/1 var(--serif)}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px)}
-.spark{font:500 clamp(22px,2.8vw,29px)/1.35 var(--serif);margin:14px 0 20px}
+.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,3fr);gap:clamp(28px,4vw,56px);align-items:stretch;margin-top:26px}
+.sheet{background:var(--sheet);border:1px solid var(--line);padding:clamp(20px,3vw,36px);min-height:320px;display:flex;flex-direction:column}
+.sheet h2{font-size:26px;margin-bottom:4px}.sheet .last{font:400 clamp(18px,1.8vw,20px)/1.6 var(--serif);margin:auto 0;padding:22px 0;overflow-wrap:anywhere}
+.today{display:flex;flex-direction:column;justify-content:space-between;gap:22px}.today .big{font:600 clamp(48px,6vw,68px)/1 var(--serif);margin:8px 0 6px;font-variant-numeric:lining-nums}.today .bar{margin:14px 0 10px}
+.today dl{margin:0;display:grid;gap:0}.today dl div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:9px 0}.today dt{color:var(--soft)}.today dd{margin:0;font-weight:600}
+.cols{display:flex;align-items:flex-end;gap:3px;height:150px;margin-top:22px;border-bottom:1px solid var(--soft);position:relative}.cols i{flex:1;background:var(--act);min-height:0;position:relative}.cols .z{height:2px;background:var(--line)}
+.cols u{position:absolute;left:0;right:0;border-top:1px dashed var(--soft);text-decoration:none}.cols u span{position:absolute;right:0;bottom:2px;font-size:14px;color:var(--soft);background:var(--tint);padding:0 4px}
+.dn{display:flex;gap:3px;font-size:14px;color:var(--soft);margin-top:6px;height:22px}.dn span{flex:1;display:flex;justify-content:center;white-space:nowrap}.dn b{color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,64px)}
+.spark{font:400 20px/1.5 var(--serif);margin:14px 0 18px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chips button[aria-pressed=true]{background:var(--act);color:var(--onact);border-color:transparent}
-.blue .chips button[aria-pressed=true]{background:#fbc9c6;color:#12163c}
-/* Obras */
-.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:30px 24px;margin-top:26px}
-.book{display:block;text-decoration:none;color:inherit}.cover{aspect-ratio:5/7;padding:16px 14px 14px 22px;display:flex;flex-direction:column;justify-content:space-between;border-radius:2px 5px 5px 2px;box-shadow:inset 9px 0 #0000001f,5px 5px 0 var(--line);overflow:hidden}
-.cover strong{font:800 24px/1.08 var(--serif);overflow-wrap:break-word;hyphens:auto}.cover small{font-size:15px}
-.novela{background:#1f32a8;color:#fff}.relato{background:#c81e2b;color:#fff}.poesia{background:#fbc9c6;color:#12163c}.cuaderno{background:repeating-linear-gradient(#fff 0 23px,#aeb9ee 23px 24px);color:#12163c}
-.book p{margin-top:12px;font-size:16px;color:var(--soft)}
-.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--act)}
-.list{margin-top:16px}.list>*{border-top:1px solid var(--line);padding:12px 0}
-.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center}.item a{color:inherit;text-decoration:none;font:700 21px/1.2 var(--serif);display:block;padding:4px 0}.item a:hover{text-decoration:underline}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) 130px 150px;gap:6px 24px;align-items:center;color:inherit;text-decoration:none}.pr strong{font:600 19px/1.25 var(--serif)}.pr:hover strong{text-decoration:underline;text-underline-offset:3px}.pr>:last-child{text-align:right}
+/* Proyectos */
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:32px 28px;margin-top:26px}
+.book{display:block;text-decoration:none;color:inherit}.cover{aspect-ratio:2/3;padding:20px 16px 16px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;border:1px solid transparent;text-align:center}
+.cover strong{font:600 21px/1.2 var(--serif);overflow-wrap:break-word;hyphens:auto;padding-top:14px;border-top:1px solid;margin-top:14px}.cover small{font-size:14px}
+.novela{background:#1f3a5c;color:#fff}.relato{background:#4b5158;color:#fff}.poesia{background:#e4e6e8;color:#1b1e22}.cuaderno{background:var(--sheet);border-color:var(--line)}
+.book:hover .cover{opacity:.92}.book p{margin-top:10px;font-size:15px;color:var(--soft)}
+.list{margin-top:14px}.list>*{border-top:1px solid var(--line);padding:12px 0}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center}.item a{color:inherit;text-decoration:none;font:600 19px/1.25 var(--serif);display:block;padding:4px 0}.item a:hover{text-decoration:underline;text-underline-offset:3px}
 .mv button{width:44px;padding:0}.wt{white-space:pre-wrap;overflow-wrap:anywhere}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:0 30px;margin-top:16px}.cards>div{border-top:1px solid var(--line);padding:12px 0 18px}
-.empty{padding:18px 0;max-width:52ch;color:var(--soft)}
-/* Proyecto y fichas */
-.tabs{background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}.tabs .in{display:flex;gap:clamp(13px,3vw,32px);overflow-x:auto;scrollbar-width:none}
-.tabs a{flex:none;color:var(--soft);text-decoration:none;font-weight:700;padding:14px 0 11px;min-height:48px;border-bottom:3px solid transparent}.tabs a[aria-current]{color:var(--ink);border-color:var(--red)}
-.fl{display:grid;gap:4px;font-weight:700;align-content:start}.fl input,.fl textarea{font-weight:400}.fl textarea{min-height:78px;resize:none;overflow:hidden;font:400 19px/1.45 var(--serif)}.fl.big textarea{min-height:220px;font-size:21px}
-.fs{display:grid;gap:20px;align-content:start}.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px clamp(20px,4vw,48px)}
-.sum{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(28px,5vw,64px)}
-.who{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:28px 32px;margin-top:24px}
-.who a{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;color:inherit;text-decoration:none}.who a:hover strong{text-decoration:underline}.who strong{font:700 22px/1.15 var(--serif);display:block}
-.face{flex:none;width:72px;height:72px;display:grid;place-items:center;font:800 32px/1 var(--serif);background:#1f32a8;color:#fff;border-radius:47% 58% 42% 55%/55% 43% 60% 45%}.face.c1{background:#c81e2b}.face.c2{background:#fbc9c6;color:#12163c}.face.c3{background:#0b1250}.pink .face.c2{background:#fff}
-.done{text-decoration:line-through;opacity:.65}
-.name{border:0;background:none;padding:0;font:800 clamp(34px,5vw,48px)/1.1 var(--serif);border-bottom:2px solid transparent;border-radius:0}.name:hover,.name:focus{border-color:currentColor;outline:0}
-@media(max-width:640px){.sum,.fg{grid-template-columns:minmax(0,1fr)}}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:0 30px;margin-top:12px}.cards>div{border-top:1px solid var(--line);padding:12px 0 16px}
+.empty{padding:16px 0;max-width:56ch;color:var(--soft)}
+.tabs{border-bottom:1px solid var(--line);padding:0 clamp(16px,4vw,56px)}.tabs .in{display:flex;gap:clamp(13px,3vw,30px);overflow-x:auto;scrollbar-width:none}.tabs+.band{border-top:0}
+.tabs a{flex:none;color:var(--soft);text-decoration:none;font-weight:600;padding:12px 0 10px;min-height:46px;border-bottom:2px solid transparent}.tabs a:hover{color:var(--ink)}.tabs a[aria-current]{color:var(--ink);border-color:var(--ink)}
+.fl{display:grid;gap:5px;font-weight:600;align-content:start}.fl input,.fl textarea{font-weight:400}.fl textarea{min-height:76px;resize:none;overflow:hidden;font:400 17px/1.5 var(--serif)}.fl.big textarea{min-height:220px;font-size:18px}
+.fs{display:grid;gap:20px;align-content:start}.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px clamp(20px,3vw,36px)}
+.sum{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(28px,4vw,56px)}
+.who{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px 32px;margin-top:22px}
+.who a{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;color:inherit;text-decoration:none}.who a:hover strong{text-decoration:underline;text-underline-offset:3px}.who strong{font:600 18px/1.25 var(--serif);display:block}
+.face{flex:none;width:48px;height:48px;display:grid;place-items:center;font:600 20px/1 var(--serif);border:1px solid var(--soft);border-radius:50%;background:var(--sheet)}
+.done{text-decoration:line-through;opacity:.6}
+.name{border:0;background:none;padding:0;font:600 clamp(28px,3.4vw,36px)/1.15 var(--serif);border-bottom:1px solid transparent;border-radius:0}.name:hover,.name:focus{border-color:var(--soft);outline:0}
 /* Editor */
-.bartop,.barbot{position:sticky;z-index:3;background:var(--bg);display:flex;gap:6px;align-items:center;padding:6px max(2vw,10px)}
-.bartop{top:0;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}.bartop button{flex:none;border-color:transparent;padding:6px 11px}.bartop button:hover{border-color:var(--line)}.bartop button[aria-pressed=true]{background:var(--pink);color:var(--onpink)}
-#st{flex:none}.bartop .g{flex:1}.barbot{bottom:0;border-top:1px solid var(--line);justify-content:space-between;font-size:16px;padding-block:9px;flex-wrap:wrap}
-.barbot .bar{width:90px;display:inline-block;vertical-align:middle;margin-right:8px}
-.page{max-width:calc(var(--fs)*34 + 32px);margin:auto;padding:clamp(28px,6vw,72px) 16px 34vh;min-height:calc(100vh - 110px)}
-#tt{border:0;background:none;padding:0;font:800 clamp(30px,5vw,42px)/1.1 var(--serif);margin-bottom:1em;border-radius:0}#tt:focus{outline:0}
-.txt{font:400 var(--fs)/1.6 var(--serif);white-space:pre-wrap;overflow-wrap:break-word;outline:0;min-height:40vh;caret-color:var(--red);hyphens:manual}
+.bartop,.barbot{position:sticky;z-index:3;background:var(--bg);display:flex;gap:4px;align-items:center;padding:5px max(2vw,10px)}
+.bartop{top:0;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}.bartop button{flex:none;border-color:transparent;padding:6px 10px;font-size:15px}.bartop button:hover{background:var(--tint)}.bartop button[aria-pressed=true]{background:var(--act);color:var(--onact)}
+#st{flex:none}.bartop .g{flex:1}.barbot{bottom:0;border-top:1px solid var(--line);justify-content:space-between;font-size:15px;color:var(--soft);padding-block:9px;flex-wrap:wrap}
+.barbot .bar{width:90px;display:inline-block;vertical-align:middle;margin-right:8px}#b2{color:var(--ink);font-weight:600}
+.page{max-width:calc(var(--fs)*33 + 32px);margin:auto;padding:clamp(28px,6vw,72px) 16px 34vh;min-height:calc(100vh - 110px)}
+#tt{border:0;background:none;padding:0;font:600 clamp(28px,4vw,36px)/1.15 var(--serif);margin-bottom:1.1em;border-radius:0}#tt:focus{outline:0}
+.txt{font:400 var(--fs)/1.65 var(--serif);white-space:pre-wrap;overflow-wrap:break-word;outline:0;min-height:40vh;hyphens:manual}
 .txt p{text-indent:1.5em}.txt p:first-child,.txt.poesia p{text-indent:0}.txt.poesia{background:none;color:inherit}
 .txt.vac p:first-child::after{content:attr(data-ph);color:var(--soft);pointer-events:none;float:left;height:0}
-.txt.syl p[data-s]{position:relative;padding-left:2.2em}.txt.syl p[data-s]::before{content:attr(data-s);position:absolute;left:0;font:500 15px/calc(var(--fs)*1.6) 'Alegreya Sans',sans-serif;color:var(--red)}
-.hint{background:var(--pink);color:var(--onpink);padding:14px 18px;margin-bottom:26px;font:500 20px/1.35 var(--serif)}.hint button{border-color:currentColor}.hint .row{font:400 16px 'Alegreya Sans',sans-serif;margin-top:8px}
+.txt.syl p[data-s]{position:relative;padding-left:2.2em}.txt.syl p[data-s]::before{content:attr(data-s);position:absolute;left:0;font:400 14px/calc(var(--fs)*1.65) var(--sans);color:var(--soft)}
+.hint{background:var(--tint);border:1px solid var(--line);padding:14px 18px;margin-bottom:28px;font:400 18px/1.45 var(--serif)}.hint .row{font:400 16px var(--sans);margin-top:10px}
 #side{position:fixed;right:0;top:0;bottom:0;width:min(370px,100%);background:var(--bg);border-left:1px solid var(--line);z-index:5;overflow:auto;padding:16px 20px 40px}
 @media(min-width:1150px){body.sided .bartop,body.sided .barbot{margin-right:370px}body.sided .page{margin-right:390px;margin-left:auto}}
 #out{position:fixed;right:12px;top:12px;z-index:6;opacity:.55;background:var(--bg)}#out:hover,#out:focus{opacity:1}
 body.solo .bartop,body.solo .barbot,body.solo #side{display:none}
-.read h1{text-align:center;margin:0 0 .3em}.read h2{text-align:center;margin:3em 0 1.2em}.read .by{text-align:center;color:var(--soft)}
-dialog{width:min(560px,calc(100% - 24px));max-height:92%;overflow:auto;border:0;border-radius:4px;background:var(--bg);color:var(--ink);padding:26px}dialog::backdrop{background:#0b1250b8}
-dialog form{display:grid;gap:14px;margin-top:16px}dialog label{display:grid;gap:4px;font-weight:700}dialog small{font-weight:400;font-size:15px;color:var(--soft)}
-#toast{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);background:#12163c;color:#fff;border:1px solid #ffffff50;padding:8px 18px;border-radius:4px;width:max-content;max-width:calc(100% - 32px);z-index:9;display:flex;gap:14px;align-items:center}#toast button{border:0;padding:0;color:#fbc9c6;text-decoration:underline}
-@media(max-width:640px){.hero,.month,.two{grid-template-columns:minmax(0,1fr)}.sheet{min-height:330px;box-shadow:6px 6px 0 #0b1250}.pot{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:center;text-align:left}.books{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}.cover{padding:12px 10px 10px 18px}.cover strong{font-size:20px}.figs{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.figs strong{font-size:32px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.read h1{text-align:center;margin:0 0 .3em}.read h2{text-align:center;margin:3em 0 1.4em}.read .by{text-align:center;color:var(--soft)}
+dialog{width:min(560px,calc(100% - 24px));max-height:92%;overflow:auto;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);padding:26px}dialog::backdrop{background:#0e1114a6}
+dialog form{display:grid;gap:14px;margin-top:16px}dialog label{display:grid;gap:4px;font-weight:600}dialog small{font-weight:400;font-size:15px;color:var(--soft)}
+#toast{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);background:#18222e;color:#fff;border:1px solid #ffffff38;padding:8px 18px;border-radius:3px;width:max-content;max-width:calc(100% - 32px);z-index:9;display:flex;gap:14px;align-items:center}#toast button{border:0;padding:0;color:#fff;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:420px){nav{padding:0 14px}nav .in{gap:0;justify-content:space-between}nav a{font-size:15px}}
+@media(max-width:700px){.hero,.two,.sum,.fg{grid-template-columns:minmax(0,1fr)}.sheet{min-height:280px}.books{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}.cover{padding:14px 10px}.cover strong{font-size:18px}.cols,.dn{gap:2px}.pr{grid-template-columns:minmax(0,1fr) auto}.pr .k{display:none}}
 </style></head><body>
-<nav id="nav" aria-label="Secciones"><div class="in"><a href="#escritorio">Escritorio</a><a href="#obras">Proyectos</a><a href="#ideas">Ideas</a><a href="#biblioteca">Biblioteca</a><a href="#ajustes">Ajustes</a></div></nav>
+<nav id="nav" aria-label="Secciones"><div id="brand">Papel y tinta</div><div class="in"><a href="#escritorio">Escritorio</a><a href="#obras">Proyectos</a><a href="#ideas">Ideas</a><a href="#biblioteca">Biblioteca</a><a href="#ajustes">Ajustes</a></div><div id="navp"></div><div id="navday"></div></nav>
 <div id="acct" hidden><span id="acctxt"></span><button id="login" hidden>Entrar con Google</button><button id="move" hidden>Pasarlo a mi cuenta</button></div>
-<main id="view"><div class="blue band" style="min-height:60vh"><div class="in"><h1>Papel y tinta</h1><p id="boot" style="margin-top:12px;font-size:20px">Abriendo tu escritorio…</p></div></div></main>
+<main id="view"><div class="band" style="min-height:60vh"><div class="in"><h1>Papel y tinta</h1><p id="boot" style="margin-top:12px;font-size:20px">Abriendo tu escritorio…</p></div></div></main>
 <aside id="side" aria-label="Fichas del proyecto" hidden></aside><button id="out" hidden>Salir</button>
 <dialog id="dlg" aria-labelledby="dh"><h2 id="dh"></h2><div id="db"></div></dialog>
 <div id="toast" role="status" hidden></div>
@@ -146,10 +146,10 @@ function syll(v){
 const KIND={novela:'Novela',relato:'Relato',poesia:'Poemario',cuaderno:'Cuaderno'},UNIT={novela:['capítulo','capítulos'],relato:['parte','partes'],poesia:['poema','poemas'],cuaderno:['texto','textos']};
 const STAT={idea:'Idea',borrador:'Borrador',revision:'En revisión',terminado:'Terminado'},CARD={personaje:'Personajes',lugar:'Lugares',trama:'Trama',nota:'Notas'};
 // Campos de cada ficha: [clave, etiqueta, ejemplo, corto]
-const FLD={personaje:[['role','Papel en la historia','Protagonista, antagonista, aliada…',1],['age','Edad','',1],['job','A qué se dedica','',1],['look','Aspecto','Un par de rasgos que se recuerden'],['want','Qué quiere','Lo que persigue a la vista de todos'],['need','Qué necesita de verdad','Lo que aún no sabe que le falta'],['fear','Qué teme',''],['secret','Qué esconde',''],['past','De dónde viene','Lo que le pasó antes de la primera página'],['voice','Cómo habla','Muletillas, ritmo, lo que nunca diría'],['rel','Relaciones','Con quién, y qué hay entre ellos'],['arc','Cómo cambia','Quién es al principio y quién al final'],['text','Notas','']],
- lugar:[['look','Cómo es','Luz, olores, sonidos'],['mood','Qué se siente allí',''],['who','Quién lo frecuenta',''],['why','Por qué importa en la historia',''],['text','Notas','']],
- trama:[['text','Qué pasa',''],['why','Qué lo provoca',''],['arc','Qué cambia después','']],nota:[['text','Nota','']]},ONE={personaje:'personaje',lugar:'lugar',trama:'punto de la trama',nota:'nota'},NEW={personaje:'Nuevo personaje',lugar:'Nuevo lugar',trama:'Nuevo punto de la trama',nota:'Nueva nota'},
- WF=[['logline','En una frase','Alguien quiere algo, pero…'],['syn','Sinopsis','Qué pasa, a quién y por qué importa. Puedes contar el final: esto es para ti.']],WG=[['genre','Género','Misterio, romance, fantasía…',1],['place','Dónde y cuándo ocurre','',1],['narr','Quién lo cuenta','Primera persona, narrador omnisciente…',1],['theme','De qué habla en el fondo',''],['end','Cómo termina','']],CK=[...new Set(Object.values(FLD).flat().map(f=>f[0]))],WK=[...WF,...WG].map(f=>f[0]);
+const FLD={personaje:[['role','Papel en la historia','Protagonista, antagonista, aliada…',1],['age','Edad','',1],['job','Ocupación','',1],['look','Aspecto','Un par de rasgos que se recuerden'],['want','Objetivo','Lo que persigue a la vista de todos'],['need','Necesidad','Lo que aún no sabe que le falta'],['fear','Miedo',''],['secret','Secreto',''],['past','Pasado','Lo que le pasó antes de la primera página'],['voice','Voz','Muletillas, ritmo, lo que nunca diría'],['rel','Relaciones','Con quién, y qué hay entre ellos'],['arc','Evolución','Quién es al principio y quién al final'],['text','Notas','']],
+ lugar:[['look','Descripción','Luz, olores, sonidos'],['mood','Atmósfera',''],['who','Quién lo frecuenta',''],['why','Función en la historia',''],['text','Notas','']],
+ trama:[['text','Qué pasa',''],['why','Causa',''],['arc','Consecuencia','']],nota:[['text','Nota','']]},ONE={personaje:'personaje',lugar:'lugar',trama:'punto de la trama',nota:'nota'},NEW={personaje:'Nuevo personaje',lugar:'Nuevo lugar',trama:'Nuevo punto de la trama',nota:'Nueva nota'},
+ WF=[['logline','En una frase','Alguien quiere algo, pero…'],['syn','Sinopsis','Qué pasa, a quién y por qué importa. Puedes contar el final: esto es para ti.']],WG=[['genre','Género','Misterio, romance, fantasía…',1],['place','Época y lugar','',1],['narr','Narrador','Primera persona, narrador omnisciente…',1],['theme','Tema',''],['end','Desenlace','']],CK=[...new Set(Object.values(FLD).flat().map(f=>f[0]))],WK=[...WF,...WG].map(f=>f[0]);
 const COLS=['works','texts','cards','ideas','days'],S={settings:{},works:[],texts:[],cards:[],ideas:[],days:[],versions:[]},DEF={goal:300,fs:21,author:'',cue:'',place:'',syl:false};
 let mode='',store=null,E=null,got={},slow,timer=null;
 const cfg=()=>({...DEF,...S.settings}),work=id=>S.works.find(w=>w.id===id)||(id==='cuaderno'?{id,title:'Cuaderno',kind:'cuaderno',status:'borrador',at:0}:null),text=id=>S.texts.find(t=>t.id===id);
@@ -260,33 +260,30 @@ let sk='mezcla',spark='';const newSpark=()=>{const o=spark;for(let i=0;i<6&&(spa
 
 // ───── Vistas ─────
 let month=new Date();month=new Date(month.getFullYear(),month.getMonth(),1);let q='';
+const recent=()=>S.works.filter(w=>w.status!=='terminado').map(w=>[Math.max(num(w.at),...parts(w.id).map(t=>num(t.upd))),w]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
+function navV(){const l=recent().slice(0,6),w=dayW(key()),g=cfg().goal||300;$('navp').hidden=!l.length;$('navp').innerHTML='<p>Recientes</p>'+l.map(x=>`<a href="#obra-${x.id}">${esc(x.title)}</a>`).join('');
+ $('navday').innerHTML=`Hoy: ${n$(w)} de ${n$(g)} palabras<div class="bar"><i style="width:${Math.min(100,w/g*100)}%"></i></div>`}
 const route=()=>{const m=/^#(obra|texto|leer|ficha)-([\w-]+?)(?:--([a-z]+))?$/.exec(location.hash);return m?[m[1],m[2],m[3]||'']:[/^#(obras|ideas|biblioteca|ajustes)$/.test(location.hash)?location.hash.slice(1):'escritorio','']};
 const go=h=>{if(location.hash==='#'+h)render();else location.hash=h};
 function streak(){let d=new Date(),n=0,miss=0;if(!dayW(key(d)))d=add(d,-1);while(miss<2){if(dayW(key(d))){n++;miss=0}else miss++;d=add(d,-1)}return n}
-function pot(w,g){const p=Math.min(1,w/g),y=282-p*172;return `<svg viewBox="0 0 300 310" role="img" aria-label="Tintero: ${n$(w)} de ${n$(g)} palabras hoy"><defs><clipPath id="cp"><path d="M112 76v22c0 12-70 14-78 50v116c0 14 8 22 22 22h188c14 0 22-8 22-22V148c-8-36-78-38-78-50V76z"/></clipPath></defs>
-<ellipse cx="156" cy="292" rx="142" ry="12" fill="#0b1250"/><g clip-path="url(#cp)"><rect width="300" height="310" fill="#8fa0f2"/><rect y="${y}" width="300" height="310" fill="#0b1250"/><ellipse cx="150" cy="${y}" rx="${p?150:0}" ry="6" fill="#2a3790"/><path d="M196 70h110v230h-80z" fill="#fff" opacity=".1"/><path d="M48 150c4-14 20-22 36-27l-8 20c-10 4-14 12-14 24v90H48z" fill="#fff" opacity=".45"/></g>
-<rect x="98" y="24" width="104" height="54" rx="6" fill="#c81e2b"/><path d="M164 24h32q6 0 6 6v42q0 6-6 6h-32z" fill="#0b1250" opacity=".28"/><path d="M112 30v42M126 30v42M140 30v42" stroke="#fff" stroke-width="3" opacity=".35"/>
-<rect x="66" y="176" width="168" height="76" fill="#fbc9c6"/><path d="M72 182h156v64H72z" fill="none" stroke="#12163c"/><text x="150" y="${222}" text-anchor="middle" font-family="Alegreya,Georgia,serif" font-weight="800" font-size="40" fill="#12163c">${n$(w)}</text></svg>`}
 function desk(){
  const w=dayW(key()),c=cfg(),g=c.goal||300,l=S.texts.filter(t=>work(t.work)?.status!=='terminado').sort((a,b)=>num(b.upd)-num(a.upd))[0],lw=l&&work(l.work);
  const tail=l&&flat(lines(l.body)).trim(),cut=tail?(lw?.kind==='poesia'?tail.split('\n').slice(-5).join('\n'):(x=>x.length>42?'… '+x.slice(-42).join(' '):tail)(tail.split(/\s+/))):'';
- const n=new Date(month.getFullYear(),month.getMonth()+1,0).getDate(),off=(month.getDay()+6)%7,tk=key();let cal='LMXJVSD'.split('').map(x=>`<b>${x}</b>`).join('')+'<div></div>'.repeat(off),mw=0,md=0;
- for(let i=1;i<=n;i++){const k=key(new Date(month.getFullYear(),month.getMonth(),i)),x=dayW(k);mw+=x;if(x)md++;const z=36+Math.min(1,x/(g*1.6))*62,a=[47,61,38,55,43,66];
-  cal+=`<div class="${x?'w ':''}${k===tk?'t':''}" title="${x?pl(x,'palabra','palabras'):'Sin escribir'}">${x?`<i style="height:${z}%;aspect-ratio:1;border-radius:${[0,1,2,3].map(j=>a[(i+j)%6]+'%').join(' ')}/${[2,4,1,3].map(j=>a[(i+j)%6]+'%').join(' ')};transform:rotate(${i*47}deg)"></i>`:''}<span>${i}</span></div>`}
- return `<section class="blue band"><div class="in hero"><div class="sheet">${l?`<h1>${esc(l.title||'Sin título')}</h1><p class="soft">${esc(lw?.title||'')}</p><p class="last wt">${cut?esc(cut):'<span class="soft">Esta página aún está en blanco.</span>'}<span class="caret"></span></p><div class="row"><button class="main" data-a="edit" data-id="${l.id}">Seguir escribiendo</button><button data-a="free">Escribir otra cosa</button></div>`
- :`<h1>Tu primera página</h1><p class="soft">Empieza con esto, o con lo que quieras</p><p class="last">${esc(spark)}<span class="caret"></span></p><div class="row"><button class="main" data-a="usespark">Escribir sobre esto</button><button data-a="spark">Otra propuesta</button><button data-a="newwork">Crear un proyecto</button></div>`}</div>
- <div class="pot">${pot(w,g)}<div><p>${w>=g?'Meta de hoy cumplida':`Te faltan ${pl(g-w,'palabra','palabras')} para tu meta de hoy`}</p><button data-a="goal" style="margin-top:10px">Cambiar meta</button></div></div></div></section>
- ${deskP()}<section class="pink band"><div class="in month"><div><div class="row sp"><h2>${esc(month.toLocaleDateString('es',{month:'long',year:'numeric'}).replace(/^./,x=>x.toUpperCase()))}</h2><div class="row"><button data-a="mon" data-d="-1" aria-label="Mes anterior">←</button><button data-a="mon" data-d="1" aria-label="Mes siguiente"${key(month).slice(0,7)>=tk.slice(0,7)?' disabled':''}>→</button></div></div><div class="cal">${cal}</div></div>
- <div class="figs"><p><strong>${n$(streak())}</strong> ${streak()===1?'día':'días'} de racha. Un día suelto sin escribir no la rompe</p><p><strong>${n$(mw)}</strong> palabras este mes</p><p><strong>${n$(md)}</strong> ${md===1?'día escrito':'días escritos'}</p></div></div></section>
- <section class="band"><div class="in two"><div>${l?`<h2>Para arrancar</h2>${sparkBox()}`:`<h2>Tu plan</h2>${plan(c)}`}</div><div><h2>Apunta una idea</h2><p class="soft" style="margin:8px 0 12px">Una frase, un nombre, algo que has oído. La encontrarás en Ideas.</p>${ideaBox()}${l?`<div style="margin-top:34px"><h3>Tu plan</h3>${plan(c)}</div>`:''}</div></div></section>`}
-const deskP=()=>{const l=S.works.filter(w=>w.status!=='terminado').sort((a,b)=>Math.max(num(b.at),...parts(b.id).map(t=>num(t.upd)))-Math.max(num(a.at),...parts(a.id).map(t=>num(t.upd)))).slice(0,5);return `<section class="band"><div class="in"><div class="row sp"><h2>Tus proyectos</h2><button class="main" data-a="newwork">Nuevo proyecto</button></div>${l.length?`<div class="books">${l.map(w=>cover(w,'obra')).join('')}</div>`:'<p class="empty">Una novela, un relato o un poemario. Cada proyecto guarda su sinopsis, sus personajes, sus lugares, su trama y sus capítulos.</p>'}</div></section>`};
-const plan=c=>`<p class="spark" style="font-size:22px">${c.cue||c.place?`Escribo ${esc(c.cue?'después de '+c.cue:'')}${c.place?` en ${esc(c.place)}`:''}.`:'Decide cuándo y dónde vas a escribir. Unirlo a algo que ya haces cada día ayuda a mantenerlo.'}</p><button data-a="plan">${c.cue||c.place?'Cambiar plan':'Hacer mi plan'}</button>`;
+ const n=new Date(month.getFullYear(),month.getMonth()+1,0).getDate(),tk=key(),ds=Array.from({length:n},(_,i)=>{const k=key(new Date(month.getFullYear(),month.getMonth(),i+1));return[i+1,dayW(k),k===tk]}),mx=Math.max(g*1.25,...ds.map(d=>d[1])),mw=ds.reduce((a,d)=>a+d[1],0),md=ds.filter(d=>d[1]).length,st=streak(),cm=S.days.filter(d=>d.id.startsWith(tk.slice(0,7))).map(d=>dayW(d.id)).filter(Boolean),mon=month.toLocaleDateString('es',{month:'long',year:'numeric'}).replace(/^./,x=>x.toUpperCase());
+ return `<section class="band"><div class="in"><h1>${esc(new Date().toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long'}).replace(/^./,x=>x.toUpperCase()))}</h1><div class="hero"><div class="sheet">${l?`<h2>${esc(l.title||'Sin título')}</h2><p class="soft">${esc(lw?.title||'')}</p><p class="last wt">${cut?esc(cut):'<span class="soft">Esta página aún está en blanco.</span>'}</p><div class="row"><button class="main" data-a="edit" data-id="${l.id}">Seguir escribiendo</button><button data-a="free">Texto nuevo</button></div>`
+ :`<h2>Primera página</h2><p class="soft">Un punto de partida, si lo necesitas</p><p class="last">${esc(spark)}</p><div class="row"><button class="main" data-a="usespark">Escribir sobre esto</button><button data-a="spark">Otra propuesta</button><button data-a="newwork">Crear un proyecto</button></div>`}</div>
+ <div class="today"><div><h3>Hoy</h3><p class="big">${n$(w)}</p><p class="soft">de ${pl(g,'palabra','palabras')}</p><div class="bar"><i style="width:${Math.min(100,w/g*100)}%"></i></div><button class="link" data-a="goal">Cambiar meta</button></div><dl><div><dt>Racha</dt><dd>${pl(st,'día','días')}</dd></div><div><dt>Este mes</dt><dd>${pl(cm.reduce((a,x)=>a+x,0),'palabra','palabras')}</dd></div><div><dt>Días escritos este mes</dt><dd>${n$(cm.length)}</dd></div></dl></div></div></div></section>
+ ${deskP()}<section class="pink band"><div class="in"><div class="row sp"><h2>${esc(mon)}</h2><div class="row"><button data-a="mon" data-d="-1" aria-label="Mes anterior">←</button><button data-a="mon" data-d="1" aria-label="Mes siguiente"${key(month).slice(0,7)>=tk.slice(0,7)?' disabled':''}>→</button></div></div>
+ <div class="cols" role="img" aria-label="Palabras por día: ${n$(mw)} en ${pl(md,'día','días')}"><u style="bottom:${g/mx*100}%"><span>Meta: ${n$(g)}</span></u>${ds.map(([i,x])=>`<i title="Día ${i}: ${pl(x,'palabra','palabras')}"${x?` style="height:${Math.max(2,x/mx*100)}%"`:' class="z"'}></i>`).join('')}</div><div class="dn" aria-hidden="true">${ds.map(([i,,t])=>`<span>${t?`<b>${i}</b>`:(i===1||i%5===0)&&!ds.some(d=>d[2]&&Math.abs(d[0]-i)<2)?i:''}</span>`).join('')}</div><p class="soft" style="margin-top:10px">${pl(mw,'palabra','palabras')} en ${pl(md,'día','días')}. Un día suelto sin escribir no interrumpe la racha.</p></div></section>
+ <section class="band"><div class="in two"><div>${l?`<h2>Propuestas de escritura</h2>${sparkBox()}`:`<h2>Rutina</h2>${plan(c)}`}</div><div><h2>Nueva idea</h2><p class="soft" style="margin:8px 0 12px">Se guarda en la sección Ideas.</p>${ideaBox()}${l?`<div style="margin-top:34px"><h3>Rutina</h3>${plan(c)}</div>`:''}</div></div></section>`}
+const deskP=()=>{const l=recent().slice(0,6);return `<section class="band"><div class="in"><div class="row sp"><h2>Proyectos en curso</h2><button data-a="newwork">Nuevo proyecto</button></div>${l.length?`<div class="list">${l.map(w=>`<a class="pr" href="#obra-${w.id}"><span><strong>${esc(w.title)}</strong>${w.logline?`<br><span class="soft">${esc(w.logline)}</span>`:''}</span><span class="soft k">${KIND[w.kind]}, ${STAT[w.status].toLowerCase()}</span><span>${pl(total(w.id),'palabra','palabras')}${w.goal?`<span class="bar" style="display:block;margin-top:6px"><i style="width:${Math.min(100,total(w.id)/w.goal*100)}%"></i></span>`:''}</span></a>`).join('')}</div>`:'<p class="empty">Una novela, un relato o un poemario. Cada proyecto reúne su sinopsis, personajes, lugares, trama y capítulos.</p>'}</div></section>`};
+const plan=c=>`<p class="spark" style="font-size:18px">${c.cue||c.place?`Escribo ${esc(c.cue?'después de '+c.cue:'')}${c.place?` en ${esc(c.place)}`:''}.`:'Decide cuándo y dónde vas a escribir. Unirlo a algo que ya haces cada día ayuda a mantenerlo.'}</p><button data-a="plan">${c.cue||c.place?'Cambiar rutina':'Definir rutina'}</button>`;
 const sparkBox=()=>`<div class="chips">${Object.entries({mezcla:'Mezcla al azar',relato:'Relato',novela:'Novela',poesia:'Poesía'}).map(([k,v])=>`<button data-a="sk" data-k="${k}" aria-pressed="${sk===k}">${v}</button>`).join('')}</div><p class="spark">${esc(spark)}</p><div class="row"><button class="main" data-a="usespark">Escribir sobre esto</button><button data-a="spark">Otra propuesta</button></div>`;
 const ideaBox=()=>`<textarea id="idea" aria-label="Nueva idea" placeholder="Una mujer que solo dice la verdad por escrito…"></textarea><button class="main" data-a="addidea" style="margin-top:10px">Guardar idea</button>`;
 const cover=(w,h)=>`<a class="book" href="#${h}-${w.id}"><div class="cover ${w.kind}"><strong>${esc(w.title)}</strong><small>${KIND[w.kind]}</small></div><p>${pl(total(w.id),'palabra','palabras')} · ${STAT[w.status]}</p>${w.goal?`<div class="bar" style="margin-top:6px"><i style="width:${Math.min(100,total(w.id)/w.goal*100)}%"></i></div>`:''}</a>`;
 function worksV(){
  const l=S.works.filter(w=>w.kind!=='cuaderno').sort((a,b)=>num(b.at)-num(a.at)),cu=S.texts.some(t=>t.work==='cuaderno')?[work('cuaderno')]:[];
- return `<section class="band"><div class="in"><div class="row sp"><h1>Tus proyectos</h1><button class="main" data-a="newwork">Nuevo proyecto</button></div>
+ return `<section class="band"><div class="in"><div class="row sp"><h1>Proyectos</h1><button class="main" data-a="newwork">Nuevo proyecto</button></div>
  ${S.texts.length?`<input id="q" type="search" placeholder="Buscar en todos tus textos" aria-label="Buscar en todos tus textos" value="${esc(q)}" style="margin-top:20px;max-width:460px"><div id="qr" class="list">${results()}</div>`:''}
  ${l.length||cu.length?`<div class="books">${[...l,...cu].map(w=>cover(w,'obra')).join('')}</div>`:`<div class="empty"><p style="margin-bottom:16px">Aquí verás tus novelas, relatos y poemarios. Crea el primer proyecto, aunque solo tengas el título.</p></div>`}</div></section>`}
 function results(){if(q.trim().length<2)return'';const x=q.trim().toLowerCase(),r=S.texts.map(t=>{const f=(t.title||'')+'\n'+flat(lines(t.body)),i=f.toLowerCase().indexOf(x);return i<0?null:{t,s:f.slice(Math.max(0,i-60),i+x.length+80).replace(/\n/g,' ')}}).filter(Boolean).slice(0,20);
@@ -300,17 +297,17 @@ function workV(id,tab){
  const w=work(id);if(!w)return missing();const u=UNIT[w.kind],U=u[1][0].toUpperCase()+u[1].slice(1),cu=id==='cuaderno',t=total(id),p=parts(id);
  const T=cu?{textos:U}:{resumen:'Sinopsis',textos:U,...Object.fromEntries(Object.entries({personaje:['personajes','Personajes'],lugar:['lugares','Lugares'],trama:['trama','Trama'],nota:['notas','Notas']}).filter(([k])=>w.kind!=='poesia'||k==='nota'||cardsOf(id,k).length).map(x=>x[1]))};
  if(!T[tab])tab=cu?'textos':'resumen';const type={personajes:'personaje',lugares:'lugar',trama:'trama',notas:'nota'}[tab],nx=[...p].sort((a,b)=>num(b.upd)-num(a.upd))[0];
- return `<section class="band ${w.kind==='poesia'?'pink':'blue'}"><div class="in"><a href="#obras" style="color:inherit">Proyectos</a><h1 style="margin:14px 0 8px">${esc(w.title)}</h1>${w.logline?`<p class="wt" style="max-width:60ch;font:400 21px/1.4 var(--serif)">${esc(w.logline)}</p>`:''}
+ return `<section class="band"><div class="in"><a href="#obras" style="color:inherit">Proyectos</a><h1 style="margin:14px 0 8px">${esc(w.title)}</h1>${w.logline?`<p class="wt" style="max-width:60ch;font:400 21px/1.4 var(--serif)">${esc(w.logline)}</p>`:''}
  <p style="margin:12px 0 18px">${KIND[w.kind]} · ${STAT[w.status]} · ${pl(t,'palabra','palabras')}${w.goal?` de ${n$(w.goal)}`:''}</p><div class="row">${nx?`<button class="main" data-a="edit" data-id="${nx.id}">Seguir escribiendo</button>`:`<button class="main" data-a="newtext" data-id="${id}">Empezar a escribir</button>`}${t?`<button data-a="read" data-id="${id}">Leer</button>`:''}<button data-a="export" data-id="${id}">Descargar</button>${cu?'':`<button data-a="editwork" data-id="${id}">Ajustes</button>`}</div></div></section>
  ${cu?'':`<div class="tabs"><div class="in" role="navigation" aria-label="Partes del proyecto">${Object.entries(T).map(([k,v])=>{const y={personajes:'personaje',lugares:'lugar',trama:'trama',notas:'nota'}[k],n=k==='textos'?p.length:y?cardsOf(id,y).length:0;return`<a href="#obra-${id}--${k}"${k===tab?' aria-current="page"':''}>${v}${n?' '+n:''}</a>`}).join('')}</div></div>`}
  <section class="band"><div class="in">${tab==='resumen'?sumV(w):tab==='textos'?textsV(w,u,U,p):cardList(w,type,T[tab])}</div></section>`}
 const saved='<span class="soft" id="st" role="status">Se guarda solo</span>';
 function sumV(w){const c=cardsOf(w.id,'personaje');return `<div class="sum"><div class="fs"><div class="row sp"><h2>Sinopsis</h2>${saved}</div>${fld('works',w,WF[0])}${fld('works',w,WF[1],1)}${fld('works',w,WG[4])}</div>
- <div class="fs">${(w.kind==='poesia'?[WG[3]]:WG.slice(0,4)).map(f=>fld('works',w,f)).join('')}${w.kind==='poesia'?'':`<div><h3>Quién sale</h3>${c.length?`<div class="who" style="grid-template-columns:minmax(0,1fr);gap:16px;margin-top:14px">${c.slice(0,5).map(who1).join('')}</div>`:'<p class="soft" style="margin:6px 0 12px">Todavía nadie. Empieza por quien más te intrigue.</p>'}<button data-a="newcard" data-work="${w.id}" data-t="personaje" style="margin-top:16px">Añadir personaje</button></div>`}</div></div>`}
-const who1=c=>`<a href="#ficha-${c.id}">${face(c)}<span><strong>${esc(c.name)}</strong><span class="soft">${esc([c.role,c.age&&(/^\d+$/.test(c.age)?c.age+' años':c.age)].filter(Boolean).join(', ')||'Sin papel todavía')}</span>${c.want?`<br>Quiere: ${esc(c.want.slice(0,90))}${c.want.length>90?'…':''}`:''}</span></a>`;
+ <div class="fs">${(w.kind==='poesia'?[WG[3]]:WG.slice(0,4)).map(f=>fld('works',w,f)).join('')}${w.kind==='poesia'?'':`<div><h3>Personajes</h3>${c.length?`<div class="who" style="grid-template-columns:minmax(0,1fr);gap:16px;margin-top:14px">${c.slice(0,5).map(who1).join('')}</div>`:'<p class="soft" style="margin:6px 0 12px">Todavía no hay personajes.</p>'}<button data-a="newcard" data-work="${w.id}" data-t="personaje" style="margin-top:16px">Añadir personaje</button></div>`}</div></div>`}
+const who1=c=>`<a href="#ficha-${c.id}">${face(c)}<span><strong>${esc(c.name)}</strong><span class="soft">${esc([c.role,c.age&&(/^\d+$/.test(c.age)?c.age+' años':c.age)].filter(Boolean).join(', ')||'Sin papel todavía')}</span>${c.want?`<br>Objetivo: ${esc(c.want.slice(0,90))}${c.want.length>90?'…':''}`:''}</span></a>`;
 const textsV=(w,u,U,p)=>`<div class="row sp"><h2>${U}</h2><button class="main" data-a="newtext" data-id="${w.id}">Añadir ${u[0]}</button></div>${p.length?`<div class="list">${p.map((x,i)=>`<div class="item"><div><a href="#texto-${x.id}">${esc(x.title||'Sin título')}</a>${x.note?`<p class="wt">${esc(x.note)}</p>`:''}<p class="soft">${pl(num(x.words),'palabra','palabras')} · ${STAT[x.status]||'Borrador'} · <button class="link" data-a="edittext" data-id="${x.id}" style="min-height:0;padding:0;font-weight:500">Opciones</button></p></div>${mvb('mv',x.id,i,p.length)}</div>`).join('')}</div>`:`<p class="empty">Aún no hay ${u[1]}. Puedes añadir varios solo con el título para tener el esqueleto.</p>`}`;
 const mvb=(a,id,i,n)=>`<div class="mv"><button data-a="${a}" data-id="${id}" data-d="-1" aria-label="Subir"${i?'':' disabled'}>↑</button> <button data-a="${a}" data-id="${id}" data-d="1" aria-label="Bajar"${i<n-1?'':' disabled'}>↓</button></div>`;
-function cardList(w,t,title){const l=cardsOf(w.id,t),none={personaje:'Crea a tu protagonista. Con el nombre basta; lo demás se descubre escribiendo.',lugar:'La casa, el pueblo, la estación. Los sitios donde pasan las cosas.',trama:'Los momentos que sostienen la historia, en orden. Podrás marcarlos cuando estén escritos.',nota:'Documentación, frases sueltas, dudas por resolver.'}[t];
+function cardList(w,t,title){const l=cardsOf(w.id,t),none={personaje:'Para empezar basta con un nombre. El resto de la ficha es opcional.',lugar:'Los escenarios de la historia y lo que aporta cada uno.',trama:'Los momentos que sostienen la historia, en orden. Podrás marcarlos cuando estén escritos.',nota:'Documentación, frases sueltas, dudas por resolver.'}[t];
  return `<div class="row sp"><h2>${title}</h2><button class="main" data-a="newcard" data-work="${w.id}" data-t="${t}">Añadir ${ONE[t]}</button></div>${!l.length?`<p class="empty">${none}</p>`:t==='personaje'?`<div class="who">${l.map(who1).join('')}</div>`:`<div class="list">${l.map((c,i)=>`<div class="item"><div><a href="#ficha-${c.id}"${c.done?' class="done"':''}>${esc(c.name)}</a>${c.text||c.look?`<p class="wt">${esc((c.text||c.look).slice(0,220))}</p>`:''}${t==='trama'?`<button class="link" data-a="donecard" data-id="${c.id}">${c.done?'Marcar como pendiente':'Marcar como escrito'}</button>`:''}</div>${mvb('mvcard',c.id,i,l.length)}</div>`).join('')}</div>`}`}
 const TAB={personaje:'personajes',lugar:'lugares',trama:'trama',nota:'notas'};
 function cardV(id){const c=S.cards.find(x=>x.id===id),w=c&&work(c.work);if(!c||!w)return missing();const F=FLD[c.type],sh=F.filter(f=>f[3]),lg=F.filter(f=>!f[3]),m=/personaje|lugar/.test(c.type)?named(c):[];
@@ -319,8 +316,8 @@ function cardV(id){const c=S.cards.find(x=>x.id===id),w=c&&work(c.work);if(!c||!
 // Panel de consulta dentro del editor
 const cardsV=id=>Object.entries(CARD).map(([k,v])=>{const l=cardsOf(id,k);return l.length?`<h3 style="margin-top:24px">${v}</h3><div class="cards" style="grid-template-columns:minmax(0,1fr)">${l.map(x=>`<div><strong${x.done?' class="done"':''}>${esc(x.name)}</strong>${FLD[k].filter(f=>x[f[0]]).map(f=>`<p class="wt">${f[0]==='text'?'':`<span class="soft">${f[1]}:</span> `}${esc(x[f[0]])}</p>`).join('')}<button class="link" data-a="card" data-id="${x.id}">Editar</button></div>`).join('')}</div>`:''}).join('')||'<p class="empty">Aún no hay fichas en este proyecto.</p>';
 const missing=()=>`<section class="band"><div class="in"><h1>No encontramos este texto</h1><p style="margin:12px 0 20px">Puede que lo hayas borrado en otro dispositivo.</p><a href="#obras" style="color:inherit">Volver a tus proyectos</a></div></section>`;
-const ideasV=()=>`<section class="blue band"><div class="in"><h1>Para la página en blanco</h1><div style="max-width:780px">${sparkBox()}</div></div></section><section class="band"><div class="in two"><div><h2 style="margin-bottom:12px">Nueva idea</h2>${ideaBox()}</div><div><h2>Tu cajón de ideas</h2>${S.ideas.length?`<div class="list">${[...S.ideas].sort((a,b)=>num(b.at)-num(a.at)).map(i=>`<div><p class="wt" style="font:400 20px/1.4 var(--serif)">${esc(i.text)}</p><div class="row"><button class="link" data-a="useidea" data-id="${i.id}">Escribir</button><button class="link" data-a="editidea" data-id="${i.id}">Editar</button><button class="link danger" data-a="delidea" data-id="${i.id}">Borrar</button></div></div>`).join('')}</div>`:'<p class="empty">Está vacío. Apunta lo primero que se te ocurra; ya decidirás después si sirve.</p>'}</div></div></section>`;
-function libV(){const l=S.works.filter(w=>w.status==='terminado').sort((a,b)=>num(b.at)-num(a.at));return `<section class="band"><div class="in"><h1>Tu biblioteca</h1>${l.length?`<div class="books">${l.map(w=>cover(w,'leer')).join('')}</div>`:'<p class="empty">Cuando marques un proyecto como terminado, aparecerá aquí para releerla con calma o descargarla.</p><button data-a="goworks">Ver mis proyectos</button>'}</div></section>`}
+const ideasV=()=>`<section class="band"><div class="in"><h1>Ideas y propuestas</h1><div style="max-width:780px">${sparkBox()}</div></div></section><section class="band"><div class="in two"><div><h2 style="margin-bottom:12px">Nueva idea</h2>${ideaBox()}</div><div><h2>Ideas guardadas</h2>${S.ideas.length?`<div class="list">${[...S.ideas].sort((a,b)=>num(b.at)-num(a.at)).map(i=>`<div><p class="wt" style="font:400 20px/1.4 var(--serif)">${esc(i.text)}</p><div class="row"><button class="link" data-a="useidea" data-id="${i.id}">Escribir</button><button class="link" data-a="editidea" data-id="${i.id}">Editar</button><button class="link danger" data-a="delidea" data-id="${i.id}">Borrar</button></div></div>`).join('')}</div>`:'<p class="empty">Todavía no hay ninguna.</p>'}</div></div></section>`;
+function libV(){const l=S.works.filter(w=>w.status==='terminado').sort((a,b)=>num(b.at)-num(a.at));return `<section class="band"><div class="in"><h1>Biblioteca</h1>${l.length?`<div class="books">${l.map(w=>cover(w,'leer')).join('')}</div>`:'<p class="empty">Cuando marques un proyecto como terminado, aparecerá aquí para releerla con calma o descargarla.</p><button data-a="goworks">Ver mis proyectos</button>'}</div></section>`}
 function readV(id){const w=work(id);if(!w)return missing();const p=parts(id).filter(t=>num(t.words)),a=cfg().author;return `<div class="bartop"><button data-a="back">Volver</button><span class="g"></span><button data-a="export" data-id="${id}">Descargar</button></div><article class="page read" style="--fs:${cfg().fs}px"><h1>${esc(w.title)}</h1>${a?`<p class="by">${esc(a)}</p>`:''}${p.map(t=>`${p.length>1||t.title!==w.title?`<h2>${esc(t.title||'')}</h2>`:'<br><br>'}<div class="txt ${w.kind==='poesia'?'poesia':''}" style="min-height:0">${html(lines(t.body))}</div>`).join('')}</article>`}
 function setV(){const c=cfg();return `<section class="band"><div class="in two"><div><h1>Ajustes</h1><form id="setf" style="display:grid;gap:16px;margin-top:22px"><label>Palabras al día<input id="s-goal" type="number" min="1" max="20000" value="${c.goal}" required></label><label>Nombre con el que firmas<input id="s-author" value="${esc(c.author)}" placeholder="Aparece en el Word y el PDF"></label><button class="main" style="justify-self:start">Guardar ajustes</button></form></div>
  <div><h2>Tus textos</h2><p style="margin:12px 0 18px">${esc(who)}</p><div class="row"><button data-a="backup">Descargar copia</button><button data-a="import">Recuperar una copia</button>${logout?'<button data-a="logout">Cerrar sesión</button>':''}</div><input type="file" id="file" accept=".json,application/json" hidden><p class="soft" style="margin-top:14px">La copia incluye proyectos, textos, fichas, ideas y días escritos. Al recuperarla se añade lo que falte, sin tocar lo que ya tienes.</p></div></div></section>`}
@@ -329,7 +326,8 @@ function render(){
  if(!mode)return;const[r,id,tab]=route();fsave();
  if(E&&!(r==='texto'&&id===E.id))close();
  const ed=r==='texto',bare=ed||r==='leer';$('nav').hidden=bare;if(bare)$('acct').hidden=true;else if(!window.claude?.use){if(mode==='local')$('acct').hidden=$('login').hidden;else guest()}
- document.querySelectorAll('nav a').forEach(a=>{const h=a.hash.slice(1);(h===r||h==='obras'&&/obra|ficha/.test(r))?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ navV();
+ document.querySelectorAll('nav .in a').forEach(a=>{const h=a.hash.slice(1);(h===r||h==='obras'&&/obra|ficha/.test(r))?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
  if(ed){if(!E)openText(id);return}
  const f=document.activeElement,keep={};$('view').querySelectorAll('input[id],textarea[id]').forEach(e=>{if(e.type!=='file')keep[e.id]=[e.value,e.defaultValue]});const sel=f?.id&&f.selectionStart;
  $('view').innerHTML=r==='obra'?workV(id,tab):r==='ficha'?cardV(id):r==='leer'?readV(id):({escritorio:desk,obras:worksV,ideas:ideasV,biblioteca:libV,ajustes:setV})[r]();
@@ -357,7 +355,7 @@ function openText(id){
  const w=work(t.work),k=w?.kind||'relato',c=cfg();E={id,k,rev:t.rev,mine:new Set([t.rev]),dirty:false,last:num(t.words),paste:0,hist:new Map()};
  $('view').innerHTML=`<div class="bartop"><button data-a="toWork">← ${esc(w?.title||'Proyectos')}</button><span class="soft" id="st" role="status" style="font-size:15px;white-space:nowrap">Guardado</span><span class="g"></span>
  <button data-a="cmd" data-c="italic" aria-label="Cursiva" title="Cursiva (Ctrl+I)"><i>C</i></button><button data-a="cmd" data-c="bold" aria-label="Negrita" title="Negrita (Ctrl+B)">N</button><button data-a="ins" data-t="—" title="Raya de diálogo (también con --)" aria-label="Insertar raya">—</button><button data-a="ins" data-t="«»" aria-label="Insertar comillas">« »</button><button data-a="cmd" data-c="undo" aria-label="Deshacer" title="Deshacer (Ctrl+Z)">↶</button><button data-a="cmd" data-c="redo" aria-label="Rehacer">↷</button><button data-a="fs" data-d="-1" aria-label="Letra más pequeña">A−</button><button data-a="fs" data-d="1" aria-label="Letra más grande">A+</button>
- ${k==='poesia'?`<button data-a="syl" id="sylb" aria-pressed="${!!c.syl}">Sílabas</button>`:''}<button data-a="stuck">Atasco</button><button data-a="sprint">Cronómetro</button>${t.work==='cuaderno'?'':'<button data-a="side">Fichas</button>'}<button data-a="vers">Versiones</button><button data-a="edittext" data-id="${id}">Opciones</button><button data-a="solo">Solo texto</button></div>
+ ${k==='poesia'?`<button data-a="syl" id="sylb" aria-pressed="${!!c.syl}">Sílabas</button>`:''}<button data-a="stuck">Preguntas</button><button data-a="sprint">Cronómetro</button>${t.work==='cuaderno'?'':'<button data-a="side">Fichas</button>'}<button data-a="vers">Versiones</button><button data-a="edittext" data-id="${id}">Opciones</button><button data-a="solo">Solo texto</button></div>
  <div class="page" style="--fs:${c.fs}px" id="pg"><div id="hint" class="hint" hidden></div><input id="tt" aria-label="Título" placeholder="Título" value="${esc(t.title)}" autocomplete="off"><div id="ed" class="txt ${k==='poesia'?'poesia':''} ${c.syl&&k==='poesia'?'syl':''}" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Texto" spellcheck="true" lang="es"></div></div>
  <div class="barbot"><span id="b1"></span><span id="b2"></span><span id="b3" class="soft"></span></div>`;
  document.execCommand('defaultParagraphSeparator',false,'p');fill(t.body);if(t.hint&&!num(t.words))hint(t.hint);
@@ -468,7 +466,7 @@ const A={
  usespark:()=>newText('cuaderno',new Date().toLocaleDateString('es',{day:'numeric',month:'long'}),spark),
  mon(b){month=new Date(month.getFullYear(),month.getMonth()+ +b.d,1);render()},
  async goal(){const v=await ask('Tu meta diaria',[['g','Palabras al día',cfg().goal,'num','Mejor una cifra que puedas cumplir en un mal día. Siempre puedes escribir más.']]);if(v&&num(v.g)){await put('settings','',{...S.settings,goal:num(v.g)});render()}},
- async plan(){const c=cfg(),v=await ask('Tu plan',[['cue','Escribo después de…',c.cue,'','Por ejemplo: desayunar'],['place','En…',c.place,'','Por ejemplo: la mesa de la cocina']]);if(v){await put('settings','',{...S.settings,...v});render()}},
+ async plan(){const c=cfg(),v=await ask('Rutina de escritura',[['cue','Escribo después de…',c.cue,'','Por ejemplo: desayunar'],['place','En…',c.place,'','Por ejemplo: la mesa de la cocina']]);if(v){await put('settings','',{...S.settings,...v});render()}},
  async addidea(){const i=$('idea'),t=i.value.trim();if(!t)return i.focus();await put('ideas',uid(),{text:t,at:Date.now()});i.value='';LS.try('tinta.idea','');render();toast('Idea guardada')},
  useidea(b){const i=S.ideas.find(x=>x.id===b.id);if(i)newText('cuaderno',i.text.split('\n')[0].slice(0,50),i.text)},
  async editidea(b){const i=S.ideas.find(x=>x.id===b.id),v=await ask('Editar idea',[['text','Idea',i.text,'area']]);if(v?.text){await put('ideas',b.id,{...i,...v});render()}},
